@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#22C55E">
+<title>Universal — RAYIS</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%2322C55E'/><path d='M50 22 L68 38 L32 38 Z' fill='%230B1119'/><text x='50' y='75' font-size='52' font-weight='900' fill='%230B1119' text-anchor='middle' font-family='Arial'>R</text></svg>">
+<style>
+:root{
+  --pr:#22C55E;--prD:#15803D;--prL:#DCFCE7;--oz:#005BFF;--or:#F59E0B;
+  --bg:#F5F7FA;--sf:#FFFFFF;--sf2:#F1F5F9;--bd:#E2E8F0;
+  --tx:#0F172A;--tx2:#475569;--tx3:#94A3B8;
+  --safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);font-size:14px;line-height:1.5;min-height:100vh;padding-bottom:calc(80px + var(--safe-b));-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+a{color:inherit;text-decoration:none}
+.app{max-width:640px;margin:0 auto}
+
+/* HEADER */
+.hdr{position:sticky;top:0;z-index:50;background:var(--sf);border-bottom:1px solid var(--bd);padding:calc(8px + var(--safe-t)) 12px 10px}
+.hdr-row{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.hdr-btn{width:42px;height:42px;border-radius:12px;background:var(--sf2);display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--tx);border:1px solid var(--bd);flex-shrink:0}
+.hdr-title{flex:1;font-size:18px;font-weight:900;padding-left:6px}
+.search{display:flex;align-items:center;gap:8px;background:var(--sf2);border:1.5px solid var(--bd);border-radius:12px;padding:10px 14px}
+.search input{flex:1;background:none;border:none;outline:none;font-size:15px}
+
+/* CATEGORIES */
+.cat-scroll{display:flex;gap:8px;overflow-x:auto;padding:12px;scrollbar-width:none;background:var(--sf);border-bottom:1px solid var(--bd)}
+.cat-scroll::-webkit-scrollbar{display:none}
+.cat-chip{padding:8px 16px;border-radius:100px;background:var(--sf2);border:1.5px solid var(--bd);font-size:13px;font-weight:700;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.cat-chip.on{background:var(--pr);color:#fff;border-color:var(--pr)}
+
+/* LIST */
+.list{padding:12px;display:flex;flex-direction:column;gap:10px}
+.item{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:14px;display:flex;gap:12px;align-items:flex-start}
+.item-img{width:64px;height:64px;border-radius:12px;background:var(--sf2);display:flex;align-items:center;justify-content:center;font-size:32px;flex-shrink:0}
+.item-body{flex:1;min-width:0}
+.item-title{font-size:14px;font-weight:800;margin-bottom:4px}
+.item-meta{font-size:12px;color:var(--tx2);margin-bottom:6px;display:flex;gap:8px;flex-wrap:wrap}
+.item-price{font-size:15px;font-weight:900;color:var(--prD);margin-bottom:8px}
+.item-price small{font-size:11px;color:var(--tx3);font-weight:500}
+.item-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn-act{padding:9px;border-radius:10px;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.btn-call{background:var(--pr);color:#fff}
+.btn-tg{background:#229ED9;color:#fff}
+
+/* NAV */
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:60;background:var(--sf);border-top:1px solid var(--bd);display:flex;padding:6px 0 calc(6px + var(--safe-b));max-width:640px;margin:0 auto}
+.nv{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;color:var(--tx3);font-size:10px;font-weight:700;min-height:54px}
+.nv-ic{font-size:22px;line-height:1}
+.nv.on{color:var(--pr)}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hdr">
+    <div class="hdr-row">
+      <button class="hdr-btn" onclick="history.back()">←</button>
+      <div class="hdr-title">🌐 Universal</div>
+    </div>
+    <div class="search">
+      <span>🔍</span>
+      <input type="search" id="searchInput" placeholder="Xizmat yoki e'lon qidirish..." oninput="filterItems()">
+    </div>
+  </header>
+
+  <div class="cat-scroll" id="catScroll">
+    <button class="cat-chip on" onclick="setCat('all')">Barchasi</button>
+    <button class="cat-chip" onclick="setCat('uy')">🏠 Uy/Kvartira</button>
+    <button class="cat-chip" onclick="setCat('tijorat')">🏪 Tijorat</button>
+    <button class="cat-chip" onclick="setCat('yer')">🌾 Yer</button>
+    <button class="cat-chip" onclick="setCat('uskuna')">🔧 Asbob-uskuna</button>
+    <button class="cat-chip" onclick="setCat('tadbir')">🎉 Tadbir</button>
+    <button class="cat-chip" onclick="setCat('transport')">🚗 Transport</button>
+    <button class="cat-chip" onclick="setCat('xizmat')">🛠 Xizmatlar</button>
+    <button class="cat-chip" onclick="setCat('reklama')">📢 Reklama</button>
+  </div>
+
+  <div class="list" id="list"></div>
+
+  <div style="height:20px"></div>
+</div>
+
+<nav class="nav">
+  <a class="nv" href="index.html"><span class="nv-ic">🏠</span>Asosiy</a>
+  <a class="nv" href="catalog.html"><span class="nv-ic">🗂</span>Katalog</a>
+  <a class="nv on" href="bozor.html"><span class="nv-ic">🏪</span>Bozor</a>
+  <a class="nv" href="cart.html"><span class="nv-ic">🛒</span>Savat</a>
+  <a class="nv" href="profile.html"><span class="nv-ic">👤</span>Profil</a>
+</nav>
+
+<script>
+// Demo ma'lumotlar
+const ITEMS = [
+  { id: 1, cat: 'uy', title: '2 qavatli uy, 150 m²', emoji: '🏠', price: 4000000, unit: 'oy', owner: 'Anvar aka', phone: '+998901234591', tg: 'anvar_uy', desc: '4 xona, 2 hammom, katta hovli.' },
+  { id: 2, cat: 'uy', title: '2 xonali kvartira', emoji: '🏢', price: 1500000, unit: 'oy', owner: 'Otabek aka', phone: '+998901234592', tg: 'otabek_kv', desc: 'Markazda. 3-qavat. Yangi remont.' },
+  { id: 3, cat: 'tijorat', title: 'Do\'kon, 30 m²', emoji: '🏪', price: 2500000, unit: 'oy', owner: 'Xurshid aka', phone: '+998901234603', tg: 'dokon_ijara', desc: 'Katta yo\'l yonida. Markazda.' },
+  { id: 4, cat: 'yer', title: '1 gektar sug\'oriladigan yer', emoji: '🌾', price: 3000000, unit: 'oy', owner: 'Fermer', phone: '+998901234609', tg: 'yer_ijara', desc: 'Suv bor. Qishloq xo\'jaligi uchun.' },
+  { id: 5, cat: 'uskuna', title: 'Generator 5 kW', emoji: '⚡', price: 150000, unit: 'kun', owner: 'Texnika Servis', phone: '+998901234613', tg: 'generator_5', desc: 'To\'y va qurilish uchun.' },
+  { id: 6, cat: 'tadbir', title: 'Palatka ijarasi', emoji: '🎉', price: 2000000, unit: 'kun', owner: 'Tadbir Servis', phone: '+998901234621', tg: 'palatka_ijara', desc: 'To\'y uchun katta palatka.' },
+  { id: 7, cat: 'transport', title: 'Avtomobil ijarasi (Cobalt)', emoji: '🚗', price: 400000, unit: 'kun', owner: 'Rent Servis', phone: '+998901234627', tg: 'cobalt_ijara', desc: 'Haydovchi bilan.' },
+  { id: 8, cat: 'xizmat', title: 'Uy tozalash xizmati', emoji: '🧹', price: 300000, unit: 'xizmat', owner: 'Tozalash Servis', phone: '+998901234634', tg: 'tozalash', desc: 'To\'y oldidan va har kuni.' },
+  { id: 9, cat: 'reklama', title: 'Instagram reklama', emoji: '📱', price: 1000000, unit: 'xizmat', owner: 'Instagram Bloger', phone: '+998901234645', tg: 'insta_reklama', desc: '10 000+ obunachi.' }
+];
+
+let currentCat = 'all';
+let searchQuery = '';
+
+const fmt = (n) => Math.round(n).toLocaleString('ru-RU').replace(/,/g, ' ') + " so'm";
+
+function renderItems() {
+  const list = document.getElementById('list');
+  
+  let filtered = ITEMS.filter(m => {
+    if (currentCat !== 'all' && m.cat !== currentCat) return false;
+    if (searchQuery) {
+      const q = searchQuery.toLowerCase();
+      if (!m.title.toLowerCase().includes(q) && !m.owner.toLowerCase().includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (!filtered.length) {
+    list.innerHTML = '<div style="text-align:center;padding:40px;color:#94A3B8">Topilmadi</div>';
+    return;
+  }
+
+  list.innerHTML = filtered.map(m => `
+    <div class="item">
+      <div class="item-img">${m.emoji}</div>
+      <div class="item-body">
+        <div class="item-title">${m.title}</div>
+        <div class="item-meta">
+          <span>👤 ${m.owner}</span>
+        </div>
+        <div style="font-size:12px;color:var(--tx3);margin-bottom:6px">${m.desc}</div>
+        <div class="item-price">${fmt(m.price)} <small>/ ${m.unit}</small></div>
+        <div class="item-actions">
+          <a href="tel:${m.phone}" class="btn-act btn-call">📞 Qo'ng'iroq</a>
+          <a href="https://t.me/${m.tg}" target="_blank" class="btn-act btn-tg">✈️ Telegram</a>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function setCat(cat) {
+  currentCat = cat;
+  document.querySelectorAll('.cat-chip').forEach(el => el.classList.remove('on'));
+  event.target.classList.add('on');
+  renderItems();
+}
+
+function filterItems() {
+  searchQuery = document.getElementById('searchInput').value.trim();
+  renderItems();
+}
+
+// Boshlang'ich render
+renderItems();
+</script>
+</body>
+</html>

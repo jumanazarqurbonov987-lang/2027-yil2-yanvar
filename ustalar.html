@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#22C55E">
+<title>Ustalar — RAYIS</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%2322C55E'/><path d='M50 22 L68 38 L32 38 Z' fill='%230B1119'/><text x='50' y='75' font-size='52' font-weight='900' fill='%230B1119' text-anchor='middle' font-family='Arial'>R</text></svg>">
+<style>
+:root{
+  --pr:#22C55E;--prD:#15803D;--prL:#DCFCE7;--oz:#005BFF;--or:#F59E0B;
+  --bg:#F5F7FA;--sf:#FFFFFF;--sf2:#F1F5F9;--bd:#E2E8F0;
+  --tx:#0F172A;--tx2:#475569;--tx3:#94A3B8;
+  --safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);font-size:14px;line-height:1.5;min-height:100vh;padding-bottom:calc(80px + var(--safe-b));-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+a{color:inherit;text-decoration:none}
+.app{max-width:640px;margin:0 auto}
+
+/* HEADER */
+.hdr{position:sticky;top:0;z-index:50;background:var(--sf);border-bottom:1px solid var(--bd);padding:calc(8px + var(--safe-t)) 12px 10px}
+.hdr-row{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.hdr-btn{width:42px;height:42px;border-radius:12px;background:var(--sf2);display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--tx);border:1px solid var(--bd);flex-shrink:0}
+.hdr-title{flex:1;font-size:18px;font-weight:900;padding-left:6px}
+.search{display:flex;align-items:center;gap:8px;background:var(--sf2);border:1.5px solid var(--bd);border-radius:12px;padding:10px 14px}
+.search input{flex:1;background:none;border:none;outline:none;font-size:15px}
+
+/* CHIPS */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{padding:8px 16px;border-radius:100px;background:var(--sf);border:1.5px solid var(--bd);font-size:13px;font-weight:700;white-space:nowrap}
+.chip.on{background:var(--pr);color:#fff;border-color:var(--pr)}
+
+/* MASTER CARD */
+.list{padding:0 12px;display:flex;flex-direction:column;gap:10px}
+.master{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:14px;display:flex;gap:12px;align-items:flex-start;position:relative}
+.master-av{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--pr),var(--prD));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:20px;flex-shrink:0}
+.master-body{flex:1;min-width:0}
+.master-name{font-size:15px;font-weight:900;margin-bottom:2px;display:flex;align-items:center;gap:6px}
+.master-verified{font-size:10px;background:var(--prL);color:var(--prD);padding:2px 6px;border-radius:4px}
+.master-spec{font-size:12.5px;color:var(--tx2);margin-bottom:6px}
+.master-meta{display:flex;gap:10px;font-size:12px;color:var(--tx2);margin-bottom:10px}
+.master-meta .star{color:var(--or);font-weight:800}
+.master-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn-act{padding:10px;border-radius:10px;font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.btn-call{background:var(--pr);color:#fff}
+.btn-tg{background:#229ED9;color:#fff}
+
+/* NAV */
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:60;background:var(--sf);border-top:1px solid var(--bd);display:flex;padding:6px 0 calc(6px + var(--safe-b));max-width:640px;margin:0 auto}
+.nv{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;color:var(--tx3);font-size:10px;font-weight:700;min-height:54px}
+.nv-ic{font-size:22px;line-height:1}
+.nv.on{color:var(--pr)}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hdr">
+    <div class="hdr-row">
+      <button class="hdr-btn" onclick="history.back()">←</button>
+      <div class="hdr-title">👷 Ustalar</div>
+    </div>
+    <div class="search">
+      <span>🔍</span>
+      <input type="search" id="searchInput" placeholder="Usta ismi yoki kasbi..." oninput="filterMasters()">
+    </div>
+  </header>
+
+  <div class="chips">
+    <button class="chip on" onclick="setCat('all')">Barchasi</button>
+    <button class="chip" onclick="setCat('quruvchi')">Quruvchi</button>
+    <button class="chip" onclick="setCat('elektrik')">Elektrik</button>
+    <button class="chip" onclick="setCat('santexnik')">Santexnik</button>
+  </div>
+
+  <div class="list" id="list"></div>
+
+  <div style="height:20px"></div>
+</div>
+
+<nav class="nav">
+  <a class="nv" href="index.html"><span class="nv-ic">🏠</span>Asosiy</a>
+  <a class="nv" href="catalog.html"><span class="nv-ic">🗂</span>Katalog</a>
+  <a class="nv" href="bozor.html"><span class="nv-ic">🏪</span>Bozor</a>
+  <a class="nv on" href="ustalar.html"><span class="nv-ic">👷</span>Ustalar</a>
+  <a class="nv" href="profile.html"><span class="nv-ic">👤</span>Profil</a>
+</nav>
+
+<script>
+// Demo ma'lumotlar
+const MASTERS = [
+  { id: 1, name: 'Anvar Nurmatov', spec: 'quruvchi', specName: 'Quruvchi-ustasi', exp: '12 yil', rate: 4.9, phone: '+998915850487', tg: 'anvar_usta', init: 'AN' },
+  { id: 2, name: 'Qodirali Safarov', spec: 'elektrik', specName: 'Elektrik', exp: '15 yil', rate: 5.0, phone: '+998915850489', tg: 'qodirali_elektr', init: 'QS' },
+  { id: 3, name: 'Ulugbek Toraxonov', spec: 'santexnik', specName: 'Santexnik', exp: '10 yil', rate: 4.5, phone: '+998915850490', tg: 'ulugbek_santex', init: 'UT' },
+  { id: 4, name: 'Oybek Mamatrayimov', spec: 'quruvchi', specName: 'Tomchi', exp: '14 yil', rate: 4.9, phone: '+998915850491', tg: 'oybek_tom', init: 'OM' },
+  { id: 5, name: 'Akmal Nurmatov', spec: 'quruvchi', specName: 'Suvoqchi', exp: '8 yil', rate: 4.8, phone: '+998915850488', tg: 'akmal_usta', init: 'AK' }
+];
+
+let currentCat = 'all';
+let searchQuery = '';
+
+function renderMasters() {
+  const list = document.getElementById('list');
+  
+  let filtered = MASTERS.filter(m => {
+    if (currentCat !== 'all' && m.spec !== currentCat) return false;
+    if (searchQuery) {
+      const q = searchQuery.toLowerCase();
+      if (!m.name.toLowerCase().includes(q) && !m.specName.toLowerCase().includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (!filtered.length) {
+    list.innerHTML = '<div style="text-align:center;padding:40px;color:#94A3B8">Topilmadi</div>';
+    return;
+  }
+
+  list.innerHTML = filtered.map(m => `
+    <div class="master">
+      <div class="master-av">${m.init}</div>
+      <div class="master-body">
+        <div class="master-name">${m.name} <span class="master-verified">✓ Tasdiqlangan</span></div>
+        <div class="master-spec">${m.specName}</div>
+        <div class="master-meta">
+          <span class="star">★ ${m.rate}</span>
+          <span>📅 ${m.exp} tajriba</span>
+        </div>
+        <div class="master-actions">
+          <a href="tel:${m.phone}" class="btn-act btn-call">📞 Qo'ng'iroq</a>
+          <a href="https://t.me/${m.tg}" target="_blank" class="btn-act btn-tg">✈️ Telegram</a>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function setCat(cat) {
+  currentCat = cat;
+  document.querySelectorAll('.chip').forEach(el => el.classList.remove('on'));
+  event.target.classList.add('on');
+  renderMasters();
+}
+
+function filterMasters() {
+  searchQuery = document.getElementById('searchInput').value.trim();
+  renderMasters();
+}
+
+// Boshlang'ich render
+renderMasters();
+</script>
+</body>
+</html>

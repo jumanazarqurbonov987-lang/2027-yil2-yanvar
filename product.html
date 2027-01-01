@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#22C55E">
+<title>Mahsulot — RAYIS</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%2322C55E'/><path d='M50 22 L68 38 L32 38 Z' fill='%230B1119'/><text x='50' y='75' font-size='52' font-weight='900' fill='%230B1119' text-anchor='middle' font-family='Arial'>R</text></svg>">
+<style>
+:root{
+  --pr:#22C55E;--prD:#15803D;--prL:#DCFCE7;
+  --oz:#005BFF;--or:#F59E0B;--er:#EF4444;
+  --bg:#F5F7FA;--sf:#FFFFFF;--sf2:#F1F5F9;--bd:#E2E8F0;
+  --tx:#0F172A;--tx2:#475569;--tx3:#94A3B8;
+  --safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);font-size:14px;line-height:1.5;min-height:100vh;padding-bottom:calc(130px + var(--safe-b));-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;touch-action:manipulation}
+a{color:inherit;text-decoration:none}
+.app{max-width:640px;margin:0 auto;background:var(--bg)}
+
+/* HEADER */
+.hdr{position:sticky;top:0;z-index:50;background:var(--sf);border-bottom:1px solid var(--bd);padding:calc(8px + var(--safe-t)) 8px 8px;display:flex;align-items:center;gap:6px}
+.hdr-btn{width:42px;height:42px;border-radius:12px;background:var(--sf2);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:var(--tx);border:1px solid var(--bd);position:relative;flex-shrink:0}
+.hdr-btn:active{transform:scale(.9)}
+.hdr-btn .badge{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;background:var(--er);color:#fff;font-size:10px;font-weight:800;border-radius:100px;display:flex;align-items:center;justify-content:center;border:2px solid var(--sf)}
+.hdr-title{flex:1;min-width:0;font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
+
+/* CONTENT */
+.pd{padding:12px}
+.pd-img{aspect-ratio:1;background:var(--sf2);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:140px;margin-bottom:14px;position:relative;overflow:hidden}
+.pd-img img{width:100%;height:100%;object-fit:cover}
+.pd-disc{position:absolute;top:12px;left:12px;background:var(--er);color:#fff;font-size:14px;font-weight:900;padding:6px 12px;border-radius:8px}
+.pd-fav{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.95);font-size:20px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.pd-fav.on{color:var(--er)}
+
+.pd-price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.pd-price .new{font-size:28px;font-weight:900;color:var(--er);line-height:1}
+.pd-price .old{font-size:15px;color:var(--tx3);text-decoration:line-through}
+.pd-name{font-size:18px;font-weight:800;line-height:1.35;margin-bottom:10px}
+.pd-meta{display:flex;gap:14px;font-size:12px;color:var(--tx2);margin-bottom:14px;flex-wrap:wrap}
+.pd-meta .star{color:var(--or)}
+
+.pd-chars{background:var(--sf2);border-radius:12px;padding:4px 14px;margin-bottom:14px}
+.pd-chars-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--bd);font-size:13px}
+.pd-chars-row:last-child{border-bottom:none}
+.pd-chars-k{color:var(--tx2)}
+.pd-chars-v{font-weight:800}
+
+.pd-qty{display:flex;align-items:center;gap:14px;margin:14px 0}
+.pd-qty-box{display:flex;align-items:center;gap:4px;background:var(--sf2);border-radius:12px;padding:4px;border:1px solid var(--bd)}
+.pd-qty-btn{width:40px;height:40px;border-radius:10px;background:var(--sf);border:1px solid var(--bd);font-size:20px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.pd-qty-btn:active{transform:scale(.9)}
+.pd-qty-btn:disabled{opacity:.4}
+.pd-qty-val{min-width:44px;text-align:center;font-size:16px;font-weight:800}
+.pd-stock{font-size:13px;color:var(--tx2)}
+.pd-stock b{color:var(--pr);font-weight:800}
+
+.pd-desc{font-size:14px;line-height:1.7;color:var(--tx);padding:14px 0;border-top:1px solid var(--bd);margin-top:14px}
+.pd-seller{display:flex;align-items:center;gap:12px;padding:14px;background:var(--sf2);border-radius:14px;margin-top:14px}
+.pd-seller-av{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--pr),var(--prD));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:18px;flex-shrink:0}
+.pd-seller-inf{flex:1;min-width:0}
+.pd-seller-n{font-size:14px;font-weight:800}
+.pd-seller-s{font-size:11.5px;color:var(--tx2);margin-top:2px}
+
+/* STICKY BOTTOM */
+.sticky{position:fixed;bottom:0;left:0;right:0;z-index:70;background:var(--sf);border-top:1px solid var(--bd);padding:10px 12px calc(10px + var(--safe-b));max-width:640px;margin:0 auto;box-shadow:0 -4px 20px rgba(0,0,0,.08)}
+.sticky-inner{display:flex;gap:8px;align-items:center}
+.sticky-price{flex:1;min-width:0}
+.sticky-p{font-size:17px;font-weight:900;color:var(--er);line-height:1.1}
+.sticky-s{font-size:10px;color:var(--tx2);margin-top:2px}
+.sticky-btn{padding:13px 18px;border-radius:12px;background:var(--pr);color:#fff;font-size:13.5px;font-weight:900;display:flex;align-items:center;gap:5px;min-height:48px;transition:.15s}
+.sticky-btn:active{transform:scale(.97)}
+.sticky-btn.added{background:var(--sf2);color:var(--pr);border:1.5px solid var(--pr)}
+.sticky-fav{width:48px;height:48px;border-radius:12px;background:var(--sf2);border:1.5px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.sticky-fav.on{color:var(--er)}
+
+/* SKELETON & EMPTY */
+.sk{background:linear-gradient(90deg,var(--sf2) 25%,var(--sf3) 50%,var(--sf2) 75%);background-size:200% 100%;animation:sh 1.5s infinite;border-radius:8px}
+@keyframes sh{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.empty{text-align:center;padding:80px 20px;color:var(--tx2)}
+
+/* TOAST */
+.tst{position:fixed;bottom:calc(140px + var(--safe-b));left:50%;transform:translateX(-50%) translateY(80px);background:var(--tx);color:var(--bg);padding:11px 20px;border-radius:100px;font-size:13px;font-weight:700;z-index:400;opacity:0;transition:.3s;pointer-events:none;max-width:90%;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.2)}
+.tst.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.tst.success{background:var(--pr);color:#fff}
+
+@media(max-width:360px){.pd-img{font-size:110px}.pd-price .new{font-size:22px}.sticky-btn{padding:12px 14px;font-size:12.5px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hdr">
+    <button class="hdr-btn" onclick="history.back()">←</button>
+    <div class="hdr-title" id="hdrTitle">Mahsulot</div>
+    <a href="cart.html" class="hdr-btn">🛒<span class="badge" id="cartBadge" style="display:none">0</span></a>
+  </header>
+
+  <div id="main">
+    <div style="padding:20px 12px">
+      <div class="sk" style="aspect-ratio:1;border-radius:16px;margin-bottom:14px"></div>
+      <div class="sk" style="height:24px;width:60%;margin-bottom:10px"></div>
+      <div class="sk" style="height:16px;width:90%;margin-bottom:8px"></div>
+    </div>
+  </div>
+
+  <div class="sticky" id="sticky" style="display:none">
+    <div class="sticky-inner">
+      <div class="sticky-price">
+        <div class="sticky-p" id="stickyPrice">—</div>
+        <div class="sticky-s" id="stickyStock">—</div>
+      </div>
+      <button class="sticky-fav" id="stickyFav" onclick="toggleFav()">🤍</button>
+      <button class="sticky-btn" id="stickyBtn" onclick="addToCart()">🛒 Savatga</button>
+    </div>
+  </div>
+</div>
+<div class="tst" id="tst"></div>
+
+<script type="module">
+// ═══════════════════════════════════════════════════════
+// FIREBASE VA YORDAMCHI
+// ═══════════════════════════════════════════════════════
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, doc, getDoc, collection, query, where, getDocs, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAX_jMlvSTo64seJr1nuAZQdN95_fHI1RI",
+  authDomain: "rayis-bozori.firebaseapp.com",
+  projectId: "rayis-bozori",
+  storageBucket: "rayis-bozori.firebasestorage.app",
+  messagingSenderId: "2519056122",
+  appId: "1:2519056122:web:ceca980c17a349df0b9343"
+};
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+
+const fmt = (n) => Math.round(Number(n) || 0).toLocaleString('ru-RU').replace(/,/g, ' ') + " so'm";
+const fmtN = (n) => Math.round(Number(n) || 0).toLocaleString('ru-RU').replace(/,/g, ' ');
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+let toastT;
+function toast(msg, type = '') {
+  const e = document.getElementById('tst');
+  e.textContent = msg;
+  e.className = 'tst on ' + type;
+  clearTimeout(toastT);
+  toastT = setTimeout(() => e.className = 'tst', 2200);
+}
+
+const CART_KEY = 'rayis_cart_v2';
+const cart = {
+  get() { try { return JSON.parse(localStorage.getItem(CART_KEY) || '{}'); } catch { return {}; } },
+  set(c) { localStorage.setItem(CART_KEY, JSON.stringify(c)); updateBadge(); },
+  add(id, qty) { const c = this.get(); c[id] = (c[id] || 0) + qty; this.set(c); },
+  count() { return Object.values(this.get()).reduce((s, q) => s + q, 0); }
+};
+function updateBadge() {
+  const n = cart.count();
+  const b = document.getElementById('cartBadge');
+  if (b) { if (n > 0) { b.style.display = 'flex'; b.textContent = n; } else { b.style.display = 'none'; } }
+}
+
+// ═══════════════════════════════════════════════════════
+// STATE VA LOGIKA
+// ═══════════════════════════════════════════════════════
+const state = { product: null, qty: 1, user: null, isFav: false };
+
+function getParam(k) { return new URLSearchParams(location.search).get(k); }
+
+async function loadProduct() {
+  const id = getParam('id');
+  if (!id) {
+    document.getElementById('main').innerHTML = '<div class="empty"><div style="font-size:64px;margin-bottom:10px">😕</div><div style="font-size:18px;font-weight:800">ID ko\'rsatilmagan</div><a href="catalog.html" style="display:inline-block;margin-top:20px;padding:14px 24px;background:var(--pr);color:#fff;border-radius:10px;font-weight:800;text-decoration:none">Katalogga</a></div>';
+    return;
+  }
+  try {
+    const snap = await getDoc(doc(db, 'products', id));
+    if (!snap.exists()) {
+      document.getElementById('main').innerHTML = '<div class="empty"><div style="font-size:64px;margin-bottom:10px">😕</div><div style="font-size:18px;font-weight:800">Mahsulot topilmadi</div><a href="catalog.html" style="display:inline-block;margin-top:20px;padding:14px 24px;background:var(--pr);color:#fff;border-radius:10px;font-weight:800;text-decoration:none">Katalogga</a></div>';
+      return;
+    }
+    state.product = { id: snap.id, ...snap.data() };
+    document.getElementById('hdrTitle').textContent = state.product.name;
+    document.title = state.product.name + ' — RAYIS';
+    render();
+    checkFav();
+    updateSticky();
+  } catch (e) {
+    document.getElementById('main').innerHTML = `<div class="empty"><div>Xatolik: ${esc(e.message)}</div></div>`;
+  }
+}
+
+function render() {
+  const p = state.product;
+  if (!p) return;
+  const img = p.images?.[0] ? `<img src="${esc(p.images[0])}" alt="">` : (p.emoji || '📦');
+  const disc = p.priceOld > p.priceRetail ? Math.round((1 - p.priceRetail / p.priceOld) * 100) : 0;
+  const u = esc(p.unit || 'dona');
+
+  let h = '<div class="pd">';
+  h += '<div class="pd-img">';
+  if (disc > 0) h += `<div class="pd-disc">-${disc}%</div>`;
+  h += `<button class="pd-fav ${state.isFav ? 'on' : ''}" id="favBtn" onclick="toggleFav()">${state.isFav ? '❤️' : '🤍'}</button>`;
+  h += img;
+  h += '</div>';
+
+  h += '<div class="pd-price">';
+  h += `<span class="new">${fmt(p.priceRetail)}</span>`;
+  if (disc > 0) h += `<span class="old">${fmt(p.priceOld)}</span>`;
+  h += '</div>';
+
+  h += `<div class="pd-name">${esc(p.name)}</div>`;
+  h += '<div class="pd-meta">';
+  h += `<span><span class="star">★</span> ${(p.rating || 5).toFixed(1)}</span>`;
+  h += `<span>${p.reviewCount || 0} sharh</span>`;
+  h += `<span>1 ${u}</span>`;
+  h += '</div>';
+
+  h += '<div class="pd-chars">';
+  h += `<div class="pd-chars-row"><span class="pd-chars-k">Omborda</span><span class="pd-chars-v">${fmtN(p.stock || 0)} ${u}</span></div>`;
+  if (p.priceWholesale) h += `<div class="pd-chars-row"><span class="pd-chars-k">Ulgurji narx (${p.minWholesaleQty || 10}+)</span><span class="pd-chars-v">${fmt(p.priceWholesale)}</span></div>`;
+  h += `<div class="pd-chars-row"><span class="pd-chars-k">Artikul</span><span class="pd-chars-v">#${p.id.slice(0, 8)}</span></div>`;
+  h += '</div>';
+
+  h += '<div class="pd-qty">';
+  h += '<div class="pd-qty-box">';
+  h += `<button class="pd-qty-btn" id="qMinus" onclick="changeQty(-1)" ${state.qty <= 1 ? 'disabled' : ''}>−</button>`;
+  h += `<div class="pd-qty-val" id="qVal">${state.qty}</div>`;
+  h += `<button class="pd-qty-btn" id="qPlus" onclick="changeQty(1)" ${state.qty >= (p.stock || 99) ? 'disabled' : ''}>+</button>`;
+  h += '</div>';
+  h += `<div class="pd-stock">Omborda: <b>${fmtN(p.stock || 0)} ${u}</b></div>`;
+  h += '</div>';
+
+  if (p.description) h += `<div class="pd-desc">${esc(p.description)}</div>`;
+
+  if (p.sellerName) {
+    const sInit = p.sellerName.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
+    h += '<div class="pd-seller">';
+    h += `<div class="pd-seller-av">${sInit}</div>`;
+    h += '<div class="pd-seller-inf">';
+    h += `<div class="pd-seller-n">${esc(p.sellerName)}</div>`;
+    h += '<div class="pd-seller-s">⭐ Ishonchli sotuvchi</div>';
+    h += '</div></div>';
+  }
+
+  h += '<div style="height:30px"></div></div>';
+  document.getElementById('main').innerHTML = h;
+}
+
+window.changeQty = (d) => {
+  const p = state.product;
+  const max = Math.min(p.stock || 99, 99);
+  state.qty = Math.max(1, Math.min(max, state.qty + d));
+  document.getElementById('qVal').textContent = state.qty;
+  document.getElementById('qMinus').disabled = state.qty <= 1;
+  document.getElementById('qPlus').disabled = state.qty >= max;
+  updateSticky();
+};
+
+window.addToCart = () => {
+  cart.add(state.product.id, state.qty);
+  toast('🛒 Savatga qo\'shildi', 'success');
+  updateSticky();
+};
+
+window.toggleFav = async () => {
+  if (!state.user) { location.href = 'login.html'; return; }
+  try {
+    if (state.isFav) {
+      const q = query(collection(db, 'favorites'), where('userId', '==', state.user.uid), where('productId', '==', state.product.id));
+      const snap = await getDocs(q);
+      snap.forEach(async d => await deleteDoc(doc(db, 'favorites', d.id)));
+      state.isFav = false;
+    } else {
+      await setDoc(doc(collection(db, 'favorites')), { userId: state.user.uid, productId: state.product.id });
+      state.isFav = true;
+    }
+    const b = document.getElementById('favBtn');
+    if (b) { b.classList.toggle('on', state.isFav); b.textContent = state.isFav ? '❤️' : '🤍'; }
+    updateSticky();
+    toast(state.isFav ? '❤️ Saqlandi' : '🤍 Olib tashlandi', 'success');
+  } catch (e) { toast('Xato'); }
+};
+
+async function checkFav() {
+  if (!state.user) return;
+  const q = query(collection(db, 'favorites'), where('userId', '==', state.user.uid), where('productId', '==', state.product.id));
+  const snap = await getDocs(q);
+  state.isFav = !snap.empty;
+  const b = document.getElementById('favBtn');
+  if (b) { b.classList.toggle('on', state.isFav); b.textContent = state.isFav ? '❤️' : '🤍'; }
+  updateSticky();
+}
+
+function updateSticky() {
+  const p = state.product;
+  if (!p) return;
+  document.getElementById('sticky').style.display = 'block';
+  document.getElementById('stickyPrice').textContent = fmt(p.priceRetail * state.qty);
+  document.getElementById('stickyStock').textContent = `${state.qty} ${p.unit || 'dona'} · ${p.sellerName || 'RAYIS'}`;
+  const fav = document.getElementById('stickyFav');
+  fav.textContent = state.isFav ? '❤️' : '🤍';
+  fav.classList.toggle('on', state.isFav);
+  const btn = document.getElementById('stickyBtn');
+  const n = cart.get()[p.id] || 0;
+  btn.textContent = n ? `✓ Savatda (${n})` : '🛒 Savatga';
+  btn.className = 'sticky-btn' + (n ? ' added' : '');
+}
+
+// ═══════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════
+onAuthStateChanged(auth, (u) => {
+  state.user = u;
+  if (u && state.product) checkFav();
+});
+
+(async () => {
+  updateBadge();
+  await loadProduct();
+})();
+</script>
+</body>
+</html>

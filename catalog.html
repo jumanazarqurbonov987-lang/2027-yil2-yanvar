@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#22C55E">
+<title>Katalog — RAYIS</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%2322C55E'/><path d='M50 22 L68 38 L32 38 Z' fill='%230B1119'/><text x='50' y='75' font-size='52' font-weight='900' fill='%230B1119' text-anchor='middle' font-family='Arial'>R</text></svg>">
+<style>
+:root{
+  --pr:#22C55E;--pr2:#16A34A;--prD:#15803D;--prL:#DCFCE7;
+  --oz:#005BFF;--ozL:#E6EFFF;--or:#F59E0B;--er:#EF4444;
+  --bg:#F5F7FA;--sf:#FFFFFF;--sf2:#F1F5F9;--sf3:#E8EEF5;
+  --bd:#E2E8F0;--tx:#0F172A;--tx2:#475569;--tx3:#94A3B8;
+  --safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  background:var(--bg);color:var(--tx);font-size:14px;line-height:1.5;
+  min-height:100vh;padding-bottom:calc(80px + var(--safe-b));
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;touch-action:manipulation}
+input,select{font-family:inherit;font-size:16px}
+a{color:inherit;text-decoration:none}
+.app{max-width:640px;margin:0 auto}
+
+/* HEADER */
+.hdr{position:sticky;top:0;z-index:50;background:var(--sf);border-bottom:1px solid var(--bd);padding:calc(8px + var(--safe-t)) 8px 8px;display:flex;align-items:center;gap:8px}
+.hdr-btn{width:42px;height:42px;border-radius:12px;background:var(--sf2);display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--tx);border:1px solid var(--bd);flex-shrink:0;position:relative}
+.hdr-btn:active{transform:scale(.9)}
+.hdr-btn .badge{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;background:var(--er);color:#fff;font-size:10px;font-weight:800;border-radius:100px;display:flex;align-items:center;justify-content:center;border:2px solid var(--sf)}
+.hdr-title{flex:1;min-width:0;padding:0 4px}
+.hdr-title b{font-size:16px;font-weight:800;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr-title span{font-size:11px;color:var(--tx2);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* QIDIRUV */
+.search-row{display:flex;gap:8px;padding:8px 12px;background:var(--sf);border-bottom:1px solid var(--bd);position:sticky;top:calc(58px + var(--safe-t));z-index:45}
+.search{flex:1;display:flex;align-items:center;gap:6px;background:var(--sf2);border:1.5px solid var(--bd);border-radius:11px;padding:0 12px;height:42px;min-width:0}
+.search input{flex:1;background:none;border:none;outline:none;color:var(--tx);font-size:14px;font-weight:500;min-width:0;padding:10px 0}
+.search .si{font-size:16px;color:var(--tx3);flex-shrink:0}
+.search .clr{font-size:14px;color:var(--tx3);padding:4px;display:none}
+.search.has .clr{display:block}
+.filter-btn{height:42px;padding:0 14px;border-radius:11px;background:var(--sf2);border:1.5px solid var(--bd);display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--tx);flex-shrink:0;position:relative}
+.filter-btn:active{transform:scale(.95)}
+.filter-btn .fdot{position:absolute;top:-4px;right:-4px;width:10px;height:10px;border-radius:50%;background:var(--er);display:none}
+.filter-btn.has .fdot{display:block}
+
+/* CHIPS */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;scrollbar-width:none;background:var(--sf);border-bottom:1px solid var(--bd);position:sticky;top:calc(108px + var(--safe-t));z-index:40}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;padding:7px 14px;border-radius:100px;background:var(--sf2);border:1.5px solid var(--bd);font-size:12.5px;font-weight:600;white-space:nowrap;color:var(--tx);transition:.15s;display:flex;align-items:center;gap:5px;min-height:36px}
+.chip.on{background:var(--pr);border-color:var(--pr);color:#fff}
+.chip:active{transform:scale(.95)}
+
+/* NATIJA */
+.result-info{padding:10px 12px;font-size:12px;color:var(--tx2);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.result-info b{color:var(--tx)}
+.sort-btn{padding:6px 12px;border-radius:8px;background:var(--sf2);border:1px solid var(--bd);font-size:12px;font-weight:700;color:var(--pr);display:flex;align-items:center;gap:4px;white-space:nowrap}
+.sort-btn:active{transform:scale(.95)}
+
+/* GRID */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px}
+.prod{background:var(--sf);border:1px solid var(--bd);border-radius:16px;overflow:hidden;position:relative;display:flex;flex-direction:column;transition:.15s;cursor:pointer}
+.prod:active{transform:scale(.98)}
+.prod-img{aspect-ratio:1;background:var(--sf2);display:flex;align-items:center;justify-content:center;font-size:60px;position:relative;overflow:hidden}
+.prod-img img{width:100%;height:100%;object-fit:cover}
+.badge-disc{position:absolute;top:8px;left:8px;background:var(--er);color:#fff;font-size:11px;font-weight:900;padding:3px 7px;border-radius:6px;z-index:2}
+.badge-fav{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.95);color:var(--tx);display:flex;align-items:center;justify-content:center;font-size:15px;backdrop-filter:blur(4px);z-index:2;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.badge-fav.on{color:var(--er)}
+.prod-body{padding:10px;flex:1;display:flex;flex-direction:column}
+.prod-price{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-bottom:4px}
+.prod-new{font-size:16px;font-weight:900;color:var(--tx);line-height:1}
+.prod-new.disc{color:var(--er)}
+.prod-old{font-size:11px;color:var(--tx3);text-decoration:line-through}
+.prod-name{font-size:12.5px;color:var(--tx);line-height:1.35;margin:4px 0;flex:1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:34px}
+.prod-rate{display:flex;align-items:center;gap:3px;font-size:11px;color:var(--tx2);margin-bottom:8px}
+.prod-rate .star{color:var(--or)}
+.prod-add{width:100%;padding:10px;border-radius:10px;background:var(--pr);color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:4px;min-height:42px;transition:.15s}
+.prod-add:active{transform:scale(.96)}
+.prod-add.on{background:var(--sf2);color:var(--pr);border:1.5px solid var(--pr)}
+
+/* EMPTY & SKELETON */
+.empty{text-align:center;padding:60px 20px;grid-column:1/-1}
+.empty-ic{font-size:64px;margin-bottom:12px;opacity:0.6}
+.empty-t{font-size:16px;font-weight:800;margin-bottom:6px}
+.empty-s{font-size:12.5px;color:var(--tx2);margin-bottom:16px}
+.sk{background:linear-gradient(90deg,var(--sf2) 25%,var(--sf3) 50%,var(--sf2) 75%);background-size:200% 100%;animation:sh 1.5s infinite;border-radius:8px}
+@keyframes sh{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.sk-card{aspect-ratio:1;border-radius:16px}
+
+/* NAV */
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:60;background:var(--sf);border-top:1px solid var(--bd);display:flex;padding:6px 0 calc(6px + var(--safe-b));max-width:640px;margin:0 auto}
+.nv{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;color:var(--tx3);font-size:10px;font-weight:700;position:relative;min-height:54px;transition:.15s}
+.nv:active{transform:scale(.92)}
+.nv-ic{font-size:22px;line-height:1}
+.nv.on{color:var(--pr)}
+.nv .badge{position:absolute;top:2px;right:calc(50% - 20px);min-width:16px;height:16px;padding:0 4px;background:var(--er);color:#fff;font-size:9.5px;font-weight:800;border-radius:100px;display:flex;align-items:center;justify-content:center}
+
+/* MODAL */
+.md{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center}
+.md.on{display:flex}
+.md-box{background:var(--sf);width:100%;max-width:640px;max-height:92vh;overflow-y:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + var(--safe-b));animation:up .25s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.md-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--bd);position:sticky;top:-18px;background:var(--sf);z-index:1}
+.md-h h3{font-size:18px;font-weight:900}
+.md-x{width:38px;height:38px;border-radius:50%;background:var(--sf2);font-size:18px;display:flex;align-items:center;justify-content:center}
+.fgroup{margin-bottom:16px}.fgroup-t{font-size:12px;font-weight:800;color:var(--pr);margin-bottom:8px;text-transform:uppercase}
+.fopts{display:flex;flex-wrap:wrap;gap:8px}
+.fopt{padding:9px 14px;border-radius:100px;background:var(--sf2);border:1.5px solid var(--bd);font-size:12.5px;font-weight:600;color:var(--tx)}
+.fopt.on{background:var(--pr);border-color:var(--pr);color:#fff}
+.range-box{display:flex;align-items:center;gap:10px}
+.range-box input{flex:1;padding:11px 12px;border-radius:10px;background:var(--sf2);border:1.5px solid var(--bd);color:var(--tx);font-weight:700;outline:none;font-size:14px;min-width:0}
+.range-box input:focus{border-color:var(--pr)}
+.range-box span{color:var(--tx2);font-weight:800}
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.btn{padding:14px;border-radius:12px;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px}
+.btn:active{transform:scale(.97)}
+.btn-p{background:var(--pr);color:#fff}
+.btn-g{background:var(--sf2);color:var(--tx);border:1px solid var(--bd)}
+
+/* TOAST */
+.tst{position:fixed;bottom:calc(90px + var(--safe-b));left:50%;transform:translateX(-50%) translateY(80px);background:var(--tx);color:var(--bg);padding:12px 22px;border-radius:100px;font-size:13px;font-weight:700;z-index:400;opacity:0;transition:.3s;pointer-events:none;max-width:90%;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.2)}
+.tst.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.tst.success{background:var(--pr);color:#fff}
+
+@media(max-width:360px){.grid{gap:8px;padding:0 8px}.prod-new{font-size:15px}.prod-add{font-size:12px;padding:9px 6px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hdr">
+    <button class="hdr-btn" onclick="goBack()">←</button>
+    <div class="hdr-title">
+      <b id="pageTitle">Katalog</b>
+      <span id="pageSub">Barcha mahsulotlar</span>
+    </div>
+    <a href="cart.html" class="hdr-btn">🛒<span class="badge" id="cartBadge" style="display:none">0</span></a>
+  </header>
+
+  <div class="search-row">
+    <div class="search" id="searchBox">
+      <span class="si">🔍</span>
+      <input type="search" id="searchInput" placeholder="Mahsulot qidirish..." autocomplete="off">
+      <button class="clr" onclick="clearSearch()">✕</button>
+    </div>
+    <button class="filter-btn" id="filterBtn" onclick="openFilter()">
+      <span>⚙️</span> Filtr
+      <span class="fdot"></span>
+    </button>
+  </div>
+
+  <div class="chips" id="chips"></div>
+
+  <div class="result-info">
+    <span id="resInfo">Yuklanmoqda...</span>
+    <button class="sort-btn" onclick="openSort()" id="sortBtn">Saralash ⚙</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</div>
+
+<nav class="nav">
+  <a class="nv" href="index.html"><span class="nv-ic">🏠</span>Asosiy</a>
+  <a class="nv on" href="catalog.html"><span class="nv-ic">🗂</span>Katalog</a>
+  <a class="nv" href="bozor.html"><span class="nv-ic">🏪</span>Bozor</a>
+  <a class="nv" href="cart.html"><span class="nv-ic">🛒</span>Savat<span class="badge" id="navBadge" style="display:none">0</span></a>
+  <a class="nv" href="profile.html"><span class="nv-ic">👤</span>Profil</a>
+</nav>
+
+<div class="md" id="md" onclick="if(event.target.id==='md')closeMd()">
+  <div class="md-box" id="mdBox"></div>
+</div>
+<div class="tst" id="tst"></div>
+
+<script type="module">
+// ═══════════════════════════════════════════════════════
+// FIREBASE VA YORDAMCHI FUNKSIYALAR
+// ═══════════════════════════════════════════════════════
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, getDocs, query, where, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAX_jMlvSTo64seJr1nuAZQdN95_fHI1RI",
+  authDomain: "rayis-bozori.firebaseapp.com",
+  projectId: "rayis-bozori",
+  storageBucket: "rayis-bozori.firebasestorage.app",
+  messagingSenderId: "2519056122",
+  appId: "1:2519056122:web:ceca980c17a349df0b9343"
+};
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+
+const fmt = (n) => Math.round(Number(n) || 0).toLocaleString('ru-RU').replace(/,/g, ' ') + " so'm";
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+let toastT;
+function toast(msg, type = '') {
+  const e = document.getElementById('tst');
+  e.textContent = msg;
+  e.className = 'tst on ' + type;
+  clearTimeout(toastT);
+  toastT = setTimeout(() => e.className = 'tst', 2200);
+}
+
+const CART_KEY = 'rayis_cart_v2';
+const cart = {
+  get() { try { return JSON.parse(localStorage.getItem(CART_KEY) || '{}'); } catch { return {}; } },
+  set(c) { localStorage.setItem(CART_KEY, JSON.stringify(c)); updateBadge(); },
+  add(id, qty) { const c = this.get(); c[id] = (c[id] || 0) + qty; this.set(c); toast('🛒 Savatga qo\'shildi', 'success'); },
+  count() { return Object.values(this.get()).reduce((s, q) => s + q, 0); }
+};
+function updateBadge() {
+  const n = cart.count();
+  ['cartBadge', 'navBadge'].forEach(id => {
+    const e = document.getElementById(id);
+    if (e) { if (n > 0) { e.style.display = 'flex'; e.textContent = n; } else { e.style.display = 'none'; } }
+  });
+}
+
+// ═══════════════════════════════════════════════════════
+// STATE VA LOGIKA
+// ═══════════════════════════════════════════════════════
+const PAGE_SIZE = 30; // Bir martada yuklanadigan mahsulotlar
+const state = {
+  cat: 'all',
+  q: '',
+  sort: 'popular',
+  min: 0,
+  max: 0,
+  items: [],
+  categories: [],
+  user: null,
+  favs: new Set()
+};
+
+const $ = (id) => document.getElementById(id);
+
+function getParam(k) { return new URLSearchParams(location.search).get(k); }
+function setParams() {
+  const p = new URLSearchParams();
+  if (state.cat !== 'all') p.set('cat', state.cat);
+  if (state.q) p.set('q', state.q);
+  if (state.sort !== 'popular') p.set('sort', state.sort);
+  if (state.min > 0) p.set('min', state.min);
+  if (state.max > 0) p.set('max', state.max);
+  const url = p.toString() ? '?' + p.toString() : '';
+  history.replaceState(null, '', 'catalog.html' + url);
+}
+function readParams() {
+  state.cat = getParam('cat') || 'all';
+  state.q = getParam('q') || '';
+  state.sort = getParam('sort') || 'popular';
+  state.min = parseInt(getParam('min')) || 0;
+  state.max = parseInt(getParam('max')) || 0;
+  $('searchInput').value = state.q;
+  if (state.q) $('searchBox').classList.add('has');
+}
+
+// ═══════════════════════════════════════════════════════
+// RENDER
+// ═══════════════════════════════════════════════════════
+function renderChips() {
+  const el = $('chips');
+  const all = [{ id: 'all', name: 'Barchasi', icon: '🔥' }, ...state.categories];
+  el.innerHTML = all.map(c => `<button class="chip ${state.cat === c.id ? 'on' : ''}" onclick="setCat('${c.id}')">${c.icon || '📦'} ${esc(c.name)}</button>`).join('');
+}
+
+function renderGrid() {
+  const g = $('grid');
+  const catName = state.categories.find(c => c.id === state.cat);
+  $('pageTitle').textContent = state.q ? 'Qidiruv' : (catName ? catName.name : 'Katalog');
+  $('pageSub').textContent = state.q ? '"' + state.q + '"' : (catName ? catName.name : 'Barcha mahsulotlar');
+  
+  // Filtr indikatori
+  const hasFilter = state.min > 0 || state.max > 0 || state.q !== '';
+  $('filterBtn').classList.toggle('has', hasFilter);
+
+  const sortLabels = { popular: '🔥 Ommabop', price_asc: '💵 Arzon', price_desc: '💰 Qimmat', rating: '⭐ Reyting' };
+  $('sortBtn').innerHTML = (sortLabels[state.sort] || 'Saralash') + ' ⚙';
+
+  if (!state.items.length) {
+    $('resInfo').innerHTML = '<b>0</b> ta mahsulot';
+    g.innerHTML = '<div class="empty"><div class="empty-ic">🔍</div><div class="empty-t">Topilmadi</div><div class="empty-s">Filtrlarni o\'zgartiring</div><button class="btn btn-p" style="margin-top:10px;padding:10px 20px" onclick="clearFilters()">Tozalash</button></div>';
+    return;
+  }
+
+  $('resInfo').innerHTML = `<b>${state.items.length}</b> ta mahsulot`;
+
+  g.innerHTML = state.items.map(p => {
+    const img = p.images?.[0] ? `<img src="${esc(p.images[0])}" loading="lazy">` : (p.emoji || '📦');
+    const disc = p.priceOld > p.priceRetail ? Math.round((1 - p.priceRetail / p.priceOld) * 100) : 0;
+    const inCart = cart.get()[p.id] || 0;
+    const isFav = state.favs.has(p.id);
+
+    return `
+      <div class="prod" onclick="location.href='product.html?id=${p.id}'">
+        <div class="prod-img">
+          ${disc > 0 ? `<div class="badge-disc">-${disc}%</div>` : ''}
+          <div class="badge-fav ${isFav ? 'on' : ''}" onclick="event.stopPropagation();toggleFav('${p.id}')">${isFav ? '❤️' : '🤍'}</div>
+          ${img}
+        </div>
+        <div class="prod-body">
+          <div class="prod-price">
+            <span class="prod-new ${disc > 0 ? 'disc' : ''}">${fmt(p.priceRetail)}</span>
+            ${disc > 0 ? `<span class="prod-old">${fmt(p.priceOld)}</span>` : ''}
+          </div>
+          <div class="prod-name">${esc(p.name)}</div>
+          <div class="prod-rate"><span class="star">★</span> ${(p.rating || 5).toFixed(1)} · ${p.reviewCount || 0}</div>
+          <button class="prod-add ${inCart ? 'on' : ''}" onclick="event.stopPropagation();addCart('${p.id}')">
+            ${inCart ? `✓ ${inCart} ta` : '🛒 Savatga'}
+          </button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════════════════
+// LOAD DATA
+// ═══════════════════════════════════════════════════════
+async function loadCategories() {
+  try {
+    const snap = await getDocs(collection(db, 'categories'));
+    state.categories = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    state.categories.sort((a, b) => (a.order || 0) - (b.order || 0));
+    renderChips();
+  } catch (e) { console.error(e); }
+}
+
+async function loadProducts() {
+  $('grid').innerHTML = Array(4).fill('<div class="sk sk-card"></div>').join('');
+  try {
+    let cons = [where('isActive', '==', true)];
+    if (state.cat !== 'all') cons.push(where('categoryId', '==', state.cat));
+    
+    // Filtrlar
+    if (state.min > 0) cons.push(where('priceRetail', '>=', state.min));
+    if (state.max > 0) cons.push(where('priceRetail', '<=', state.max));
+
+    // Saralash
+    if (state.sort === 'price_asc') cons.push(orderBy('priceRetail', 'asc'));
+    else if (state.sort === 'price_desc') cons.push(orderBy('priceRetail', 'desc'));
+    else if (state.sort === 'rating') cons.push(orderBy('rating', 'desc'));
+    else cons.push(orderBy('reviewCount', 'desc')); // Ommabop
+
+    cons.push(limit(PAGE_SIZE));
+    const snap = await getDocs(query(collection(db, 'products'), ...cons));
+    state.items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+
+    // Qidiruvni client-side da qilamiz (chunki Firestore'da full-text search yo'q)
+    if (state.q) {
+      const q = state.q.toLowerCase();
+      state.items = state.items.filter(p => (p.name || '').toLowerCase().includes(q));
+    }
+
+    renderGrid();
+  } catch (e) {
+    console.error('Xato:', e);
+    $('grid').innerHTML = `<div class="empty"><div class="empty-t">Xatolik</div><div class="empty-s">${e.message}</div></div>`;
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+// ACTIONS
+// ═══════════════════════════════════════════════════════
+window.setCat = (id) => { state.cat = id; setParams(); renderChips(); loadProducts(); };
+window.addCart = (id) => { cart.add(id, 1); renderGrid(); };
+window.clearSearch = () => { state.q = ''; $('searchInput').value = ''; $('searchBox').classList.remove('has'); setParams(); loadProducts(); };
+window.clearFilters = () => { state.cat = 'all'; state.min = 0; state.max = 0; state.q = ''; $('searchInput').value = ''; $('searchBox').classList.remove('has'); setParams(); renderChips(); closeMd(); loadProducts(); };
+
+let searchT;
+$('searchInput').addEventListener('input', (e) => {
+  clearTimeout(searchT);
+  searchT = setTimeout(() => {
+    state.q = e.target.value.trim();
+    $('searchBox').classList.toggle('has', !!state.q);
+    setParams();
+    loadProducts();
+  }, 400);
+});
+
+window.toggleFav = async (id) => {
+  if (!state.user) { location.href = 'login.html'; return; }
+  const isFav = state.favs.has(id);
+  const { doc, setDoc, deleteDoc, query, where, getDocs } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
+  try {
+    if (isFav) {
+      const q = query(collection(db, 'favorites'), where('userId', '==', state.user.uid), where('productId', '==', id));
+      const snap = await getDocs(q);
+      snap.forEach(async d => await deleteDoc(doc(db, 'favorites', d.id)));
+      state.favs.delete(id);
+    } else {
+      await setDoc(doc(collection(db, 'favorites')), { userId: state.user.uid, productId: id });
+      state.favs.add(id);
+    }
+    renderGrid();
+  } catch (e) { toast('Xato: ' + e.message); }
+};
+
+// ═══════════════════════════════════════════════════════
+// MODALS
+// ═══════════════════════════════════════════════════════
+window.closeMd = () => $('md').classList.remove('on');
+window.openFilter = () => {
+  $('mdBox').innerHTML = `
+    <div class="md-h"><h3>⚙️ Filtr</h3><button class="md-x" onclick="closeMd()">✕</button></div>
+    <div class="fgroup"><div class="fgroup-t">Kategoriya</div><div class="fopts">
+      ${[{ id: 'all', name: 'Barchasi', icon: '🔥' }, ...state.categories].map(c => `<button class="fopt ${state.cat === c.id ? 'on' : ''}" onclick="document.querySelectorAll('.fopt').forEach(el=>el.classList.remove('on'));this.classList.add('on');state.cat='${c.id}'">${c.icon} ${esc(c.name)}</button>`).join('')}
+    </div></div>
+    <div class="fgroup"><div class="fgroup-t">Narx oralig'i (so'm)</div><div class="range-box">
+      <input type="number" id="fMin" value="${state.min || ''}" placeholder="0">
+      <span>—</span>
+      <input type="number" id="fMax" value="${state.max || ''}" placeholder="10 000 000">
+    </div></div>
+    <div class="btn-row">
+      <button class="btn btn-g" onclick="clearFilters()">Tozalash</button>
+      <button class="btn btn-p" onclick="applyFilter()">Qo'llash</button>
+    </div>
+  `;
+  $('md').classList.add('on');
+};
+
+window.applyFilter = () => {
+  state.min = parseInt($('fMin').value) || 0;
+  state.max = parseInt($('fMax').value) || 0;
+  setParams(); closeMd(); renderChips(); loadProducts();
+};
+
+window.openSort = () => {
+  const sorts = [
+    { id: 'popular', label: '🔥 Ommabop' },
+    { id: 'price_asc', label: '💵 Arzon → Qimmat' },
+    { id: 'price_desc', label: '💰 Qimmat → Arzon' },
+    { id: 'rating', label: '⭐ Reyting' }
+  ];
+  $('mdBox').innerHTML = `
+    <div class="md-h"><h3>Saralash</h3><button class="md-x" onclick="closeMd()">✕</button></div>
+    ${sorts.map(s => `<button class="fopt ${state.sort === s.id ? 'on' : ''}" style="width:100%;justify-content:flex-start;padding:14px;margin-bottom:6px;display:flex" onclick="state.sort='${s.id}';setParams();closeMd();loadProducts()">${state.sort === s.id ? '✓ ' : ''}${s.label}</button>`).join('')}
+  `;
+  $('md').classList.add('on');
+};
+
+function goBack() { window.location.href = 'index.html'; }
+
+// ═══════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════
+onAuthStateChanged(auth, async (user) => {
+  state.user = user;
+  if (user) {
+    const { query, where, getDocs, collection } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
+    const snap = await getDocs(query(collection(db, 'favorites'), where('userId', '==', user.uid)));
+    state.favs = new Set(snap.docs.map(d => d.data().productId));
+    if (state.items.length) renderGrid();
+  }
+});
+
+(async () => {
+  updateBadge();
+  readParams();
+  await loadCategories();
+  await loadProducts();
+})();
+</script>
+</body>
+</html>

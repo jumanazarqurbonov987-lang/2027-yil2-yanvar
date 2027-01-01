@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#22C55E">
+<title>Kalkulyator — RAYIS</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%2322C55E'/><path d='M50 22 L68 38 L32 38 Z' fill='%230B1119'/><text x='50' y='75' font-size='52' font-weight='900' fill='%230B1119' text-anchor='middle' font-family='Arial'>R</text></svg>">
+<style>
+:root{
+  --pr:#22C55E;--prD:#15803D;--prL:#DCFCE7;--or:#F59E0B;--er:#EF4444;
+  --bg:#F5F7FA;--sf:#FFFFFF;--sf2:#F1F5F9;--bd:#E2E8F0;
+  --tx:#0F172A;--tx2:#475569;--tx3:#94A3B8;
+  --safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);font-size:14px;line-height:1.5;min-height:100vh;padding-bottom:calc(80px + var(--safe-b));-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+a{color:inherit;text-decoration:none}
+.app{max-width:640px;margin:0 auto}
+
+/* HEADER */
+.hdr{position:sticky;top:0;z-index:50;background:var(--sf);border-bottom:1px solid var(--bd);padding:calc(8px + var(--safe-t)) 8px 8px;display:flex;align-items:center;gap:8px}
+.hdr-btn{width:42px;height:42px;border-radius:12px;background:var(--sf2);display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--tx);border:1px solid var(--bd);flex-shrink:0}
+.hdr-title{flex:1;text-align:center;font-size:16px;font-weight:800}
+
+/* BANNER */
+.banner{background:linear-gradient(135deg,var(--pr),#06B6D4);padding:24px 20px;color:#fff;border-radius:18px;margin:12px;position:relative;overflow:hidden}
+.banner::before{content:'';position:absolute;top:-40px;right:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.15)}
+.banner h2{font-size:20px;font-weight:900;margin-bottom:6px;position:relative}
+.banner p{font-size:13px;opacity:.95;position:relative}
+
+/* CARD & FORM */
+.card{background:var(--sf);border-radius:16px;padding:16px;margin:12px;border:1px solid var(--bd)}
+.card-title{font-size:15px;font-weight:900;margin-bottom:14px;display:flex;align-items:center;gap:6px}
+.f{margin-bottom:12px}
+.fl{display:block;font-size:12.5px;font-weight:700;color:var(--tx2);margin-bottom:6px}
+.inp{width:100%;padding:14px;background:var(--sf2);border:1.5px solid var(--bd);border-radius:12px;color:var(--tx);font-size:16px;font-weight:600;outline:none}
+.inp:focus{border-color:var(--pr)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn-calc{width:100%;padding:16px;border-radius:12px;background:var(--pr);color:#fff;font-size:16px;font-weight:900;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:8px}
+
+/* RESULT */
+.result-box{background:var(--prL);border:1.5px solid var(--pr);border-radius:14px;padding:16px;margin:12px;display:none}
+.result-box h3{color:var(--prD);font-size:15px;font-weight:900;margin-bottom:10px;display:flex;justify-content:space-between}
+.res-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed rgba(34,197,94,.3);font-size:13.5px}
+.res-row:last-child{border-bottom:none;font-size:16px;font-weight:900;color:var(--prD);margin-top:6px;padding-top:10px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hdr">
+    <button class="hdr-btn" onclick="history.back()">←</button>
+    <div class="hdr-title">🧮 Kalkulyator</div>
+    <div style="width:42px"></div>
+  </header>
+
+  <div class="banner">
+    <h2>Uy qurish smetasi</h2>
+    <p>Kerakli materiallar miqdorini 1 daqiqada hisoblang</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📐 Asosiy o'lchamlar</div>
+    <div class="grid-2">
+      <div class="f">
+        <label class="fl">Uy maydoni (m²)</label>
+        <input class="inp" id="cArea" type="number" value="100" oninput="calc()">
+      </div>
+      <div class="f">
+        <label class="fl">Qavatlar soni</label>
+        <input class="inp" id="cFloors" type="number" value="1" oninput="calc()">
+      </div>
+    </div>
+    <div class="f">
+      <label class="fl">Devor qalinligi (sm)</label>
+      <select class="inp" id="cWall" onchange="calc()">
+        <option value="38">38 sm (Tashqi)</option>
+        <option value="25">25 sm (Ichki)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🧱 Material turi</div>
+    <div class="f">
+      <label class="fl">Asosiy devor materiali</label>
+      <select class="inp" id="cMat" onchange="calc()">
+        <option value="gazo">Gazoblok (600x300x200)</option>
+        <option value="gisht">Pishgan g'isht (std)</option>
+        <option value="shlak">Shlakoblok (25sm)</option>
+      </select>
+    </div>
+    <button class="btn-calc" onclick="calc(true)">📊 Hisoblash</button>
+  </div>
+
+  <div class="result-box" id="resultBox">
+    <h3>📋 Taxminiy natija</h3>
+    <div class="res-row"><span>Devor maydoni (tashqi):</span> <b id="rWallArea">0 m²</b></div>
+    <div class="res-row"><span>Material miqdori:</span> <b id="rMatQty">0 dona</b></div>
+    <div class="res-row"><span>Material narxi (taxminiy):</span> <b id="rMatPrice">0 so'm</b></div>
+    <div class="res-row"><span>JAMI (material + ish):</span> <b id="rTotal">0 so'm</b></div>
+  </div>
+
+  <div style="height:20px"></div>
+</div>
+
+<script>
+const PRICES = {
+  gazo: 18000,   // 1 dona gazoblok
+  gisht: 700,    // 1 dona g'isht
+  shlak: 6000    // 1 dona shlakoblok
+};
+
+function calc(showAlert = false) {
+  const area = parseFloat(document.getElementById('cArea').value) || 0;
+  const floors = parseInt(document.getElementById('cFloors').value) || 1;
+  const wallT = parseInt(document.getElementById('cWall').value) || 38;
+  const matType = document.getElementById('cMat').value;
+
+  if (area < 10) return;
+
+  // 1. Perimetr (taxminan kvadrat shakl)
+  const perim = 4 * Math.sqrt(area);
+  // 2. Tashqi devor maydoni (balandlik 3m * qavatlar)
+  const wallArea = perim * (3 * floors) * 0.85; // 0.85 - deraza/eshiklar chegirmasi
+
+  let matQty = 0;
+  if (matType === 'gazo') {
+    matQty = Math.ceil(wallArea * 8.33); // 1 m² uchun ~8.33 dona
+  } else if (matType === 'gisht') {
+    matQty = Math.ceil(wallArea * 260);  // 1 m² uchun ~260 dona
+  } else if (matType === 'shlak') {
+    matQty = Math.ceil(wallArea * 20);   // 1 m² uchun ~20 dona
+  }
+
+  const matPrice = matQty * PRICES[matType];
+  const workPrice = wallArea * 85000; // 1 m² devor terish ishi
+  const total = matPrice + workPrice;
+
+  // Natijalarni ko'rsatish
+  document.getElementById('rWallArea').textContent = Math.round(wallArea) + ' m²';
+  document.getElementById('rMatQty').textContent = matQty.toLocaleString('ru-RU') + ' dona';
+  document.getElementById('rMatPrice').textContent = matPrice.toLocaleString('ru-RU') + " so'm";
+  document.getElementById('rTotal').textContent = total.toLocaleString('ru-RU') + " so'm";
+  
+  document.getElementById('resultBox').style.display = 'block';
+}
+
+// Dastlabki hisoblash
+calc();
+</script>
+</body>
+</html>

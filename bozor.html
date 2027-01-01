@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#22C55E">
+<title>Bozor — RAYIS</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%2322C55E'/><path d='M50 22 L68 38 L32 38 Z' fill='%230B1119'/><text x='50' y='75' font-size='52' font-weight='900' fill='%230B1119' text-anchor='middle' font-family='Arial'>R</text></svg>">
+<link rel="manifest" href="manifest.json">
+<style>
+/* ═══════════════ CSS (BARCHASI ICHIDA) ═══════════════ */
+:root{
+  --pr:#22C55E;--prL:#DCFCE7;--prD:#15803D;
+  --oz:#005BFF;--ozL:#E6EFFF;
+  --bg:#F5F7FA;--sf:#FFFFFF;--sf2:#F1F5F9;--bd:#E2E8F0;
+  --tx:#0F172A;--tx2:#475569;--tx3:#94A3B8;
+  --safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  background:var(--bg);color:var(--tx);font-size:14px;line-height:1.5;
+  min-height:100vh;padding-bottom:calc(80px + var(--safe-b));
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;touch-action:manipulation}
+input{font-family:inherit;font-size:16px}
+a{color:inherit;text-decoration:none}
+.app{max-width:640px;margin:0 auto}
+
+/* HEADER */
+.hdr{
+  position:sticky;top:0;z-index:50;background:var(--sf);
+  border-bottom:1px solid var(--bd);
+  padding:calc(8px + var(--safe-t)) 12px 10px;
+}
+.hdr-row{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.logo{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.logo-ic{width:40px;height:40px}
+.logo-tx{
+  font-size:18px;font-weight:900;line-height:1;
+  background:linear-gradient(135deg,#22C55E,#06B6D4);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.logo-sub{font-size:7.5px;color:var(--tx3);letter-spacing:1.5px;font-weight:700}
+.hdr-acts{display:flex;gap:5px;margin-left:auto}
+.hbtn{
+  width:42px;height:42px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;background:var(--sf2);border:1px solid var(--bd);
+  position:relative;transition:.15s;
+}
+.hbtn:active{transform:scale(.9)}
+.hbtn .badge{
+  position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;
+  padding:0 5px;background:#EF4444;color:#fff;
+  font-size:10px;font-weight:800;border-radius:100px;
+  display:flex;align-items:center;justify-content:center;
+  border:2px solid var(--sf);
+}
+.search{
+  display:flex;align-items:center;gap:8px;
+  background:var(--sf2);border:1.5px solid var(--bd);
+  border-radius:12px;padding:10px 14px;
+}
+.search input{flex:1;background:none;border:none;outline:none;min-width:0;font-size:14px;font-weight:500}
+
+/* BANNER */
+.banner{
+  margin:12px;padding:22px 20px;border-radius:18px;
+  background:linear-gradient(135deg,#22C55E 0%,#06B6D4 50%,#3B82F6 100%);
+  color:#fff;position:relative;overflow:hidden;
+  box-shadow:0 10px 28px rgba(6,182,212,.28);
+}
+.banner::before{content:'';position:absolute;top:-40px;right:-40px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.18)}
+.banner h2{font-size:20px;font-weight:900;margin-bottom:6px;position:relative;z-index:1}
+.banner p{font-size:13px;opacity:.95;margin-bottom:14px;position:relative;z-index:1}
+.banner button{
+  background:#fff;color:#0891B2;padding:11px 20px;
+  border-radius:100px;font-weight:900;font-size:13px;
+  position:relative;z-index:1;box-shadow:0 4px 12px rgba(0,0,0,.1);
+}
+
+/* SECTIONS */
+.sec-h{display:flex;align-items:center;justify-content:space-between;padding:20px 12px 12px}
+.sec-h h2{font-size:16px;font-weight:900;display:flex;align-items:center;gap:6px}
+.sec-h h2::before{content:'';width:3px;height:18px;background:var(--pr);border-radius:2px}
+.sec-h .cnt{font-size:12px;color:var(--tx3);font-weight:700}
+
+/* TILES */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px}
+.tile{
+  background:var(--sf);border:1px solid var(--bd);border-radius:16px;
+  padding:14px;display:flex;flex-direction:column;gap:8px;
+  min-height:130px;text-decoration:none;color:var(--tx);
+  transition:.15s;position:relative;overflow:hidden;
+}
+.tile::after{content:'';position:absolute;top:-30px;right:-30px;width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,var(--prL),transparent);opacity:.6}
+.tile:active{transform:scale(.97);background:var(--sf2)}
+.tile.wide{grid-column:span 2;flex-direction:row;align-items:center;min-height:100px}
+.tile .ic{
+  width:52px;height:52px;border-radius:14px;
+  background:linear-gradient(135deg,var(--prL),var(--ozL));
+  display:flex;align-items:center;justify-content:center;
+  font-size:26px;flex-shrink:0;position:relative;z-index:1;
+}
+.tile.wide .ic{margin-right:12px}
+.tile .body{flex:1;min-width:0;position:relative;z-index:1}
+.tile b{display:block;font-size:14px;font-weight:900;margin-bottom:3px;line-height:1.2}
+.tile span{display:block;font-size:11.5px;color:var(--tx2);line-height:1.3}
+
+/* LIST */
+.list{padding:0 12px;display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+.row-item{
+  background:var(--sf);border:1px solid var(--bd);border-radius:14px;
+  padding:12px 14px;display:flex;align-items:center;gap:12px;
+  text-decoration:none;color:var(--tx);transition:.15s;
+}
+.row-item:active{transform:scale(.99);background:var(--sf2)}
+.row-item .ic{width:44px;height:44px;border-radius:12px;background:var(--sf2);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.row-item .body{flex:1;min-width:0}
+.row-item .body b{display:block;font-size:13.5px;font-weight:800;margin-bottom:2px}
+.row-item .body span{display:block;font-size:11.5px;color:var(--tx2)}
+.row-item .arr{color:var(--pr);font-size:20px;font-weight:900}
+
+/* EMPTY */
+.search-empty{text-align:center;padding:40px 20px;color:var(--tx3)}
+.search-empty .ic{font-size:56px;margin-bottom:12px;opacity:.5}
+.search-empty .t{font-size:15px;font-weight:800;color:var(--tx2);margin-bottom:6px}
+.search-empty .s{font-size:13px;color:var(--tx3)}
+
+/* NAV */
+.nav{
+  position:fixed;bottom:0;left:0;right:0;z-index:60;
+  background:var(--sf);border-top:1px solid var(--bd);
+  display:flex;padding:6px 0 calc(6px + var(--safe-b));
+  max-width:640px;margin:0 auto;
+}
+.nv{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;color:var(--tx3);font-size:10px;font-weight:700;position:relative;min-height:54px}
+.nv-ic{font-size:22px;line-height:1}
+.nv.on{color:var(--pr)}
+.nv .badge{position:absolute;top:2px;right:calc(50% - 20px);min-width:16px;height:16px;padding:0 4px;background:#EF4444;color:#fff;font-size:9.5px;font-weight:800;border-radius:100px;display:flex;align-items:center;justify-content:center}
+
+/* RESPONSIVE */
+@media(max-width:380px){
+  .tile{padding:12px;min-height:120px}
+  .tile .ic{width:46px;height:46px;font-size:22px}
+  .tile b{font-size:13px}
+  .tile span{font-size:10.5px}
+  .banner h2{font-size:18px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="hdr">
+    <div class="hdr-row">
+      <a href="index.html" class="logo">
+        <svg class="logo-ic" viewBox="0 0 100 100">
+          <defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34D399"/><stop offset="1" stop-color="#15803D"/></linearGradient></defs>
+          <circle cx="50" cy="50" r="46" fill="url(#lg1)"/>
+          <path d="M50 18 L72 38 L28 38 Z" fill="#0B1119"/>
+          <text x="50" y="78" font-size="54" font-weight="900" fill="#0B1119" text-anchor="middle" font-family="Arial">R</text>
+        </svg>
+        <div>
+          <div class="logo-tx">RAYIS</div>
+          <div class="logo-sub">BOZORI</div>
+        </div>
+      </a>
+      <div class="hdr-acts">
+        <a href="cart.html" class="hbtn">🛒<span class="badge" data-cart-badge style="display:none">0</span></a>
+        <a href="profile.html" class="hbtn">👤</a>
+      </div>
+    </div>
+    <div class="search">
+      <span>🔍</span>
+      <input type="search" id="searchInput" placeholder="Bo'lim, xizmat yoki kategoriya..." autocomplete="off">
+    </div>
+  </header>
+
+  <section class="banner">
+    <h2>🏪 RAYIS Bozori</h2>
+    <p>Barcha yo'nalishlar — bir joyda</p>
+    <button id="toSections">Kategoriyalarga o'tish →</button>
+  </section>
+
+  <div class="sec-h" id="sectionsAnchor">
+    <h2>📂 Asosiy bo'limlar</h2>
+    <span class="cnt" id="mainCount">—</span>
+  </div>
+  <div class="grid2" id="mainGrid"></div>
+
+  <div class="sec-h">
+    <h2>🌐 Universal xizmatlar</h2>
+    <span class="cnt" id="uniCount">—</span>
+  </div>
+  <div class="grid2" id="uniGrid"></div>
+
+  <div class="sec-h">
+    <h2>🗂 Katalog kategoriyalari</h2>
+    <span class="cnt" id="catCount">—</span>
+  </div>
+  <div class="list" id="catList"></div>
+
+</div>
+
+<nav class="nav">
+  <a class="nv" href="index.html"><span class="nv-ic">🏠</span>Asosiy</a>
+  <a class="nv" href="catalog.html"><span class="nv-ic">🗂</span>Katalog</a>
+  <a class="nv on" href="bozor.html"><span class="nv-ic">🏪</span>Bozor</a>
+  <a class="nv" href="cart.html"><span class="nv-ic">🛒</span>Savat<span class="badge" data-cart-badge style="display:none">0</span></a>
+  <a class="nv" href="profile.html"><span class="nv-ic">👤</span>Profil</a>
+</nav>
+
+<script type="module">
+// ═══════════════ JS (ICHIDA) ═══════════════
+
+// 1. Yordamchi funksiyalar (shared.js dan)
+const CART_KEY = 'rayis_cart_v2';
+const cart = {
+  get() { try { return JSON.parse(localStorage.getItem(CART_KEY)||'{}'); } catch { return {}; } },
+  count() { return Object.values(this.get()).reduce((s,q)=>s+q,0); }
+};
+function updateCartBadge() {
+  const n = cart.count();
+  document.querySelectorAll('[data-cart-badge]').forEach(el => { 
+    if(n>0){el.style.display='flex';el.textContent=n;} 
+    else el.style.display='none'; 
+  });
+}
+const esc = (s) => String(s??'').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+updateCartBadge();
+
+// 2. Data
+const SECTIONS = {
+  main: [
+    { id:'qurilish',  ic:'🧱', t:'Qurilish materiallari', s:"Sement, g'isht, blok, armatura", url:'catalog.html' },
+    { id:'calc',      ic:'🧮', t:'Kalkulyator',           s:'Uy qurish smetasi',             url:'qurilish.html' },
+    { id:'ustalar',   ic:'👷', t:'Ustalar xizmati',       s:'Quruvchi, elektrik, santexnik', url:'ustalar.html' },
+    { id:'transport', ic:'🚛', t:'Yuk mashinalari',       s:'Damas, Labo, Gazel, Isuzu',     url:'transport.html' },
+    { id:'universal', ic:'🌐', t:'Universal xizmatlar',   s:"Ijara, arenda, reklama, xar xil", url:'universal.html', wide:true },
+  ],
+  universal: [
+    { id:'uy',       ic:'🏠', t:'Uy / Kvartira',     s:'Ijara, sotish',              url:'universal.html#uy' },
+    { id:'tijorat',  ic:'🏪', t:'Tijorat',           s:"Do'kon, ofis, ombor",        url:'universal.html#tijorat' },
+    { id:'yer',      ic:'🌾', t:'Yer',               s:"Bog', dala, tomorqa",         url:'universal.html#yer' },
+    { id:'uskuna',   ic:'🔧', t:'Asbob-uskuna',      s:'Generator, opalubka',        url:'universal.html#uskuna' },
+    { id:'tadbir',   ic:'🎉', t:'Tadbir jihozlari',  s:"To'y, palatka, ovoz",        url:'universal.html#tadbir' },
+    { id:'avto',     ic:'🚗', t:'Avto ijara',        s:'Cobalt, Malibu, moto',       url:'universal.html#transport' },
+    { id:'xizmat',   ic:'🛠', t:'Xar xil xizmatlar', s:'Sartarosh, enaga, tozalash', url:'universal.html#xizmat' },
+    { id:'reklama',  ic:'📢', t:'Reklamalar',        s:'Banner, radio, Instagram',   url:'universal.html#reklama' },
+  ],
+  catalog: [
+    { id:'quril',  ic:'🧱', t:'Qurilish materiallari', s:"Sement, g'isht, blok",       url:'catalog.html?cat=quril' },
+    { id:'asbob',  ic:'🔨', t:'Asboblar',              s:"Perforator, drel, bolg'a",   url:'catalog.html?cat=asbob' },
+    { id:'elektr', ic:'⚡', t:'Elektr',                s:'Kabel, rozetka, avtomat',    url:'catalog.html?cat=elektr' },
+    { id:'sant',   ic:'🚿', t:'Santexnika',            s:'Truba, unitaz, smesitel',    url:'catalog.html?cat=sant' },
+    { id:'isit',   ic:'🔥', t:'Isitish',               s:'Qozon, radiator, truba',     url:'catalog.html?cat=isit' },
+    { id:'boyoq',  ic:'🎨', t:"Bo'yoq",                s:"Bo'yoq, shpak, grunt",       url:'catalog.html?cat=boyoq' },
+    { id:'tom',    ic:'🏠', t:'Tom',                   s:'Shifer, cherepitsa, ondulin',url:'catalog.html?cat=tom' },
+    { id:'eshik',  ic:'🚪', t:'Eshik / Deraza',        s:'Ichki, tashqi, plastik',     url:'catalog.html?cat=eshik' },
+    { id:'metal',  ic:'⚙️', t:'Metall',                s:'Truba, burchak, armatura',   url:'catalog.html?cat=metal' },
+    { id:'yogoch', ic:'🪵', t:"Yog'och",               s:'Reka, strapila, faner',      url:'catalog.html?cat=yogoch' },
+    { id:'hovli',  ic:'🌳', t:"Hovli / Bog'",          s:"Yo'lka, ko'chat, bordyur",   url:'catalog.html?cat=hovli' },
+    { id:'local',  ic:'🇺🇿', t:'Mahalliy',             s:"Xom g'isht, paxsa, somon",   url:'catalog.html?cat=local' },
+  ]
+};
+
+// 3. Render
+const state = { query: '' };
+const $ = (id) => document.getElementById(id);
+
+function matches(sec) {
+  if (!state.query) return true;
+  const q = state.query.toLowerCase();
+  return (sec.t + ' ' + sec.s).toLowerCase().includes(q);
+}
+
+function renderTile(sec, wide = false) {
+  return `<a class="tile ${wide ? 'wide' : ''}" href="${sec.url}"><div class="ic">${sec.ic}</div><div class="body"><b>${esc(sec.t)}</b><span>${esc(sec.s)}</span></div></a>`;
+}
+
+function renderRow(sec) {
+  return `<a class="row-item" href="${sec.url}"><div class="ic">${sec.ic}</div><div class="body"><b>${esc(sec.t)}</b><span>${esc(sec.s)}</span></div><div class="arr">›</div></a>`;
+}
+
+function render() {
+  const main = SECTIONS.main.filter(matches);
+  const uni = SECTIONS.universal.filter(matches);
+  const cat = SECTIONS.catalog.filter(matches);
+
+  $('mainGrid').innerHTML = main.map(s => renderTile(s, s.wide)).join('');
+  $('uniGrid').innerHTML = uni.map(s => renderTile(s)).join('');
+
+  if (!cat.length && !main.length && !uni.length) {
+    $('catList').innerHTML = `<div class="search-empty"><div class="ic">🔍</div><div class="t">Hech narsa topilmadi</div><div class="s">"${esc(state.query)}" bo'yicha natija yo'q</div></div>`;
+  } else {
+    $('catList').innerHTML = cat.length ? cat.map(renderRow).join('') : '<div class="search-empty"><div class="ic">🔍</div><div class="t">Katalog kategoriyalari topilmadi</div></div>';
+  }
+
+  $('mainCount').textContent = main.length + ' ta';
+  $('uniCount').textContent = uni.length + ' ta';
+  $('catCount').textContent = cat.length + ' ta';
+}
+
+// 4. Events
+let searchTimer;
+$('searchInput').addEventListener('input', (e) => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    state.query = e.target.value.trim();
+    render();
+  }, 250);
+});
+
+$('toSections').addEventListener('click', () => {
+  $('sectionsAnchor').scrollIntoView({ behavior: 'smooth' });
+});
+
+// 5. Init
+render();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>

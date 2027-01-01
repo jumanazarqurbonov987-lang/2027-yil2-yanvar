@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#22C55E">
+<title>RAYIS — Qurilish bozori</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%2322C55E'/><path d='M50 22 L68 38 L32 38 Z' fill='%230B1119'/><text x='50' y='75' font-size='52' font-weight='900' fill='%230B1119' text-anchor='middle' font-family='Arial'>R</text></svg>">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="shared.css">
+<style>
+/* ═══ BANNER ═══ */
+.banner-wrap { padding: 12px 12px 0; }
+.banner {
+  border-radius: 18px; padding: 22px 20px;
+  background: linear-gradient(135deg, #22C55E 0%, #06B6D4 50%, #3B82F6 100%);
+  color: #fff; position: relative; overflow: hidden;
+  box-shadow: 0 10px 28px rgba(6,182,212,.28);
+}
+.banner::before {
+  content: ''; position: absolute; top: -40px; right: -40px;
+  width: 180px; height: 180px; border-radius: 50%;
+  background: rgba(255,255,255,.18);
+}
+.banner::after {
+  content: ''; position: absolute; bottom: -60px; left: -40px;
+  width: 160px; height: 160px; border-radius: 50%;
+  background: rgba(255,255,255,.1);
+}
+.banner h2 {
+  font-size: 20px; font-weight: 900; margin-bottom: 6px;
+  position: relative; z-index: 1; line-height: 1.2;
+}
+.banner p {
+  font-size: 13px; opacity: .95; margin-bottom: 14px;
+  position: relative; z-index: 1; line-height: 1.4;
+}
+.banner button {
+  background: #fff; color: #0891B2; padding: 11px 20px;
+  border-radius: 100px; font-weight: 900; font-size: 13px;
+  position: relative; z-index: 1;
+  box-shadow: 0 4px 12px rgba(0,0,0,.1);
+  transition: .15s;
+}
+.banner button:active { transform: scale(.95); }
+
+/* ═══ SECTION HEADER ═══ */
+.sec-h {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 12px 12px;
+}
+.sec-h h2 { font-size: 17px; font-weight: 900; display: flex; align-items: center; gap: 6px; }
+.sec-h a { font-size: 13px; color: var(--oz); font-weight: 800; text-decoration: none; }
+.sec-h .cnt { font-size: 12px; color: var(--tx3); font-weight: 700; }
+
+/* ═══ CATEGORY GRID ═══ */
+.cat-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 8px; padding: 0 12px;
+}
+.cat {
+  background: var(--sf); border: 1px solid var(--bd);
+  border-radius: 14px; padding: 12px 6px; text-align: center;
+  cursor: pointer; transition: .15s; text-decoration: none; color: var(--tx);
+}
+.cat:active { transform: scale(.95); background: var(--sf2); }
+.cat-ic {
+  width: 48px; height: 48px; margin: 0 auto 6px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--prL), var(--ozL));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px;
+}
+.cat-tx { font-size: 10.5px; font-weight: 700; line-height: 1.2; }
+
+/* ═══ PRODUCTS ═══ */
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 12px; }
+
+/* ═══ SKELETON ═══ */
+.sk-card { aspect-ratio: 1; border-radius: 16px; }
+
+/* ═══ EMPTY / SEED ═══ */
+.seed-box {
+  margin: 12px; padding: 16px;
+  background: var(--orL); border: 1.5px solid var(--or);
+  border-radius: 14px;
+}
+.seed-box h3 { font-size: 14px; margin-bottom: 8px; color: #92400E; }
+.seed-box p { font-size: 12.5px; color: #92400E; margin-bottom: 12px; line-height: 1.5; }
+.seed-btn {
+  width: 100%; padding: 12px; border-radius: 10px;
+  background: var(--or); color: #fff;
+  font-weight: 800; font-size: 13px;
+}
+
+.search-empty {
+  grid-column: 1 / -1; text-align: center;
+  padding: 40px 20px; color: var(--tx2);
+}
+.search-empty .ic { font-size: 56px; margin-bottom: 12px; opacity: .5; }
+.search-empty .t { font-size: 15px; font-weight: 800; color: var(--tx2); margin-bottom: 6px; }
+
+/* ═══ RESPONSIVE ═══ */
+@media (max-width: 380px) {
+  .cat-grid { gap: 6px; }
+  .cat { padding: 10px 4px; }
+  .cat-ic { width: 42px; height: 42px; font-size: 22px; }
+  .cat-tx { font-size: 9.5px; }
+  .banner h2 { font-size: 18px; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- HEADER -->
+  <header class="hdr">
+    <div class="hdr-row">
+      <a href="index.html" class="logo">
+        <svg class="logo-ic" viewBox="0 0 100 100">
+          <defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#34D399"/><stop offset="1" stop-color="#15803D"/>
+          </linearGradient></defs>
+          <circle cx="50" cy="50" r="46" fill="url(#lg1)"/>
+          <path d="M50 18 L72 38 L28 38 Z" fill="#0B1119"/>
+          <text x="50" y="78" font-size="54" font-weight="900" fill="#0B1119" text-anchor="middle" font-family="Arial">R</text>
+        </svg>
+        <div>
+          <div class="logo-tx">RAYIS</div>
+          <div class="logo-sub">QURILISH BOZORI</div>
+        </div>
+      </a>
+      <div class="hdr-acts">
+        <a href="cart.html" class="hbtn">🛒<span class="badge" data-cart-badge style="display:none">0</span></a>
+        <a href="profile.html" class="hbtn">👤</a>
+      </div>
+    </div>
+    <div class="search">
+      <span>🔍</span>
+      <input type="search" id="searchInput" placeholder="Mahsulot yoki kategoriya qidirish..." autocomplete="off">
+    </div>
+  </header>
+
+  <!-- BANNER -->
+  <section class="banner-wrap">
+    <div class="banner">
+      <h2>🏗 Qurilish materiallari</h2>
+      <p>Petrovich-darajali marketplace · Minglab mahsulot</p>
+      <button id="toSectionsBtn">Katalogga o'tish →</button>
+    </div>
+  </section>
+
+  <!-- SEED (faqat admin va bo'sh baza) -->
+  <div id="seedBanner" style="display:none"></div>
+
+  <!-- KATEGORIYALAR -->
+  <div class="sec-h" id="sectionsAnchor">
+    <h2>📂 Kategoriyalar</h2>
+    <a href="catalog.html">Barchasi</a>
+  </div>
+  <div class="cat-grid" id="catGrid"></div>
+
+  <!-- OMMABOP -->
+  <div class="sec-h">
+    <h2>🔥 Ommabop mahsulotlar</h2>
+    <a href="catalog.html?sort=popular">Barchasi</a>
+  </div>
+  <div class="grid" id="popularGrid"></div>
+
+  <!-- YANGI -->
+  <div class="sec-h">
+    <h2>🆕 Yangi mahsulotlar</h2>
+    <a href="catalog.html?sort=new">Barchasi</a>
+  </div>
+  <div class="grid" id="newGrid"></div>
+
+  <div style="height:20px"></div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <a class="nv on" href="index.html"><span class="nv-ic">🏠</span>Asosiy</a>
+  <a class="nv" href="catalog.html"><span class="nv-ic">🗂</span>Katalog</a>
+  <a class="nv" href="bozor.html"><span class="nv-ic">🏪</span>Bozor</a>
+  <a class="nv" href="cart.html"><span class="nv-ic">🛒</span>Savat<span class="badge" data-cart-badge style="display:none">0</span></a>
+  <a class="nv" href="profile.html"><span class="nv-ic">👤</span>Profil</a>
+</nav>
+
+<script type="module">
+import {
+  db, auth, collection, query, where, orderBy, limit, getDocs,
+  addDoc, serverTimestamp, onAuthStateChanged
+} from './firebase-config.js';
+import {
+  fmt, esc, cart, getCategories, updateCartBadge, toast, getUserProfile
+} from './shared.js';
+
+// ═══ STATE ═══
+const state = {
+  allProducts: [],
+  allCategories: [],
+  query: '',
+  user: null,
+  profile: null,
+};
+
+updateCartBadge();
+
+// ═══ SKELETON ═══
+function skeleton(n = 4) {
+  return Array(n).fill(0).map(() =>
+    '<div class="sk sk-card"></div>'
+  ).join('');
+}
+
+document.getElementById('popularGrid').innerHTML = skeleton();
+document.getElementById('newGrid').innerHTML = skeleton();
+
+// ═══ SEARCH MATCH ═══
+function matchesProduct(p) {
+  if (!state.query) return true;
+  const q = state.query.toLowerCase();
+  return (p.name || '').toLowerCase().includes(q)
+      || (p.categoryId || '').toLowerCase().includes(q)
+      || (p.description || '').toLowerCase().includes(q);
+}
+
+function matchesCategory(c) {
+  if (!state.query) return true;
+  const q = state.query.toLowerCase();
+  return (c.name || '').toLowerCase().includes(q);
+}
+
+// ═══ RENDER CATEGORIES ═══
+function renderCategories() {
+  const grid = document.getElementById('catGrid');
+  const filtered = state.allCategories.filter(matchesCategory);
+
+  if (!state.allCategories.length) {
+    grid.innerHTML = '<div style="grid-column:1/-1;padding:20px;text-align:center;color:var(--tx2);font-size:13px">Kategoriyalar yo\'q</div>';
+    return;
+  }
+
+  if (!filtered.length) {
+    grid.innerHTML = '<div style="grid-column:1/-1;padding:20px;text-align:center;color:var(--tx2);font-size:13px">Kategoriya topilmadi</div>';
+    return;
+  }
+
+  grid.innerHTML = filtered.map(c => `
+    <a class="cat" href="catalog.html?cat=${encodeURIComponent(c.id)}">
+      <div class="cat-ic">${esc(c.icon || '📦')}</div>
+      <div class="cat-tx">${esc(c.name)}</div>
+    </a>
+  `).join('');
+}
+
+// ═══ PRODUCT CARD ═══
+function renderProductCard(p) {
+  const img = p.images?.[0]
+    ? `<img src="${esc(p.images[0])}" loading="lazy" alt="${esc(p.name)}">`
+    : (p.emoji || '📦');
+
+  const disc = p.priceOld > p.priceRetail
+    ? Math.round((1 - p.priceRetail / p.priceOld) * 100)
+    : 0;
+
+  const inCart = cart.get()[p.id] || 0;
+  const meta = [];
+  if (p.rating) meta.push(`⭐ ${p.rating.toFixed(1)}`);
+  if (p.reviewCount) meta.push(`(${p.reviewCount})`);
+
+  return `
+    <div class="prod" onclick="location.href='product.html?id=${p.id}'">
+      <div class="prod-img">
+        ${disc > 0 ? `<div class="badge-disc">-${disc}%</div>` : ''}
+        ${img}
+      </div>
+      <div class="prod-body">
+        <div class="prod-price">
+          <span class="prod-new ${disc > 0 ? 'disc' : ''}">${fmt(p.priceRetail)}</span>
+          ${disc > 0 ? `<span class="prod-old">${fmt(p.priceOld)}</span>` : ''}
+        </div>
+        <div class="prod-name">${esc(p.name)}</div>
+        <div class="prod-meta">${meta.join(' · ') || `1 ${esc(p.unit || 'dona')}`}</div>
+        <button class="prod-add ${inCart ? 'in-cart' : ''}" data-add="${p.id}">
+          ${inCart ? `✓ ${inCart}` : '🛒 Savatga'}
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+// ═══ RENDER PRODUCT GRID ═══
+function renderProductGrid(elId, items) {
+  const el = document.getElementById(elId);
+  const filtered = items.filter(matchesProduct);
+
+  if (!state.allProducts.length) {
+    el.innerHTML = '<div class="search-empty" style="grid-column:1/-1"><div class="ic">📦</div><div class="t">Mahsulotlar yo\'q</div><div>Admin panel orqali qo\'shing</div></div>';
+    return;
+  }
+
+  if (!filtered.length) {
+    el.innerHTML = '<div class="search-empty" style="grid-column:1/-1"><div class="ic">🔍</div><div class="t">Topilmadi</div><div>Boshqacha so\'z bilan urining</div></div>';
+    return;
+  }
+
+  el.innerHTML = filtered.map(renderProductCard).join('');
+}
+
+// ═══ RE-RENDER ON SEARCH ═══
+function render() {
+  renderCategories();
+  // Ommabop va Yangi — bir xil allProducts, faqat filter
+  const popItems = state.allProducts.slice(0, 6);
+  const newItems = state.allProducts.slice(-6).reverse();
+  renderProductGrid('popularGrid', popItems);
+  renderProductGrid('newGrid', newItems);
+}
+
+// ═══ LOAD CATEGORIES ═══
+async function loadCategories() {
+  try {
+    state.allCategories = await getCategories();
+    renderCategories();
+  } catch (e) {
+    console.error('Kategoriya xato:', e);
+    document.getElementById('catGrid').innerHTML =
+      '<div style="grid-column:1/-1;padding:20px;text-align:center;color:var(--er);font-size:13px">Xatolik</div>';
+  }
+}
+
+// ═══ LOAD PRODUCTS ═══
+async function loadProducts() {
+  try {
+    // Ommabop
+    const popQ = query(
+      collection(db, 'products'),
+      where('isActive', '==', true),
+      orderBy('reviewCount', 'desc'),
+      limit(6)
+    );
+    const popSnap = await getDocs(popQ);
+    const popItems = popSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+
+    // Yangi
+    const newQ = query(
+      collection(db, 'products'),
+      where('isActive', '==', true),
+      orderBy('createdAt', 'desc'),
+      limit(6)
+    );
+    const newSnap = await getDocs(newQ);
+    const newItems = newSnap.docs.map(d => ({ id: d.id, ...d.data() }));
+
+    // Barcha mahsulotlar (search uchun)
+    state.allProducts = [...popItems];
+    // Yangilarni qo'shamiz (dublikatsiz)
+    const existingIds = new Set(popItems.map(p => p.id));
+    newItems.forEach(p => { if (!existingIds.has(p.id)) state.allProducts.push(p); });
+
+    document.getElementById('popularGrid').innerHTML = popItems.length
+      ? popItems.map(renderProductCard).join('')
+      : '<div class="search-empty" style="grid-column:1/-1"><div class="ic">📦</div><div class="t">Mahsulotlar yo\'q</div></div>';
+
+    document.getElementById('newGrid').innerHTML = newItems.length
+      ? newItems.map(renderProductCard).join('')
+      : '<div class="search-empty" style="grid-column:1/-1"><div class="ic">📦</div><div class="t">Mahsulotlar yo\'q</div></div>';
+
+    // Bo'sh baza → seed tugmasi
+    if (popItems.length === 0) showEmptyBanner();
+
+  } catch (e) {
+    console.error('Mahsulot xato:', e);
+    // Fallback: oddiy query (indeks muammosi uchun)
+    try {
+      const simpleQ = query(collection(db, 'products'), limit(12));
+      const snap = await getDocs(simpleQ);
+      const items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      state.allProducts = items;
+      renderProductGrid('popularGrid', items.slice(0, 6));
+      renderProductGrid('newGrid', items.slice(-6).reverse());
+      if (items.length === 0) showEmptyBanner();
+    } catch (e2) {
+      document.getElementById('popularGrid').innerHTML =
+        `<div class="search-empty" style="grid-column:1/-1"><div class="ic">❌</div><div class="t">Xatolik</div><div>${esc(e2.message)}</div></div>`;
+      document.getElementById('newGrid').innerHTML = '';
+    }
+  }
+}
+
+// ═══ SEED BANNER ═══
+onAuthStateChanged(auth, async (user) => {
+  state.user = user;
+  if (!user) return;
+  state.profile = await getUserProfile(user);
+  if (state.profile?.role !== 'admin') return;
+
+  // Admin bo'lsa, baza bo'shligini tekshiramiz
+  try {
+    const snap = await getDocs(query(collection(db, 'products'), limit(1)));
+    if (snap.empty) showEmptyBanner(true);
+  } catch (e) { /* ignore */ }
+});
+
+function showEmptyBanner(isAdmin = false) {
+  const el = document.getElementById('seedBanner');
+  if (!isAdmin) {
+    el.innerHTML = `
+      <div class="seed-box">
+        <h3>⚙️ Baza bo'sh</h3>
+        <p>Admin sifatida login qilib, "Seed" tugmasini bosing.</p>
+        <a href="login.html" style="display:inline-block;padding:10px 20px;background:#F59E0B;color:#fff;border-radius:10px;font-weight:800;font-size:13px;text-decoration:none">Kirish</a>
+      </div>`;
+  } else {
+    el.innerHTML = `
+      <div class="seed-box">
+        <h3>⚙️ Baza bo'sh — Seed</h3>
+        <p>Boshlang'ich ma'lumot yuklanadi (kategoriyalar + mahsulotlar).</p>
+        <button class="seed-btn" id="seedBtn">🌱 Seed qilish</button>
+      </div>`;
+    document.getElementById('seedBtn').onclick = seedDatabase;
+  }
+  el.style.display = 'block';
+}
+
+// ═══ SEED DATABASE ═══
+async function seedDatabase() {
+  const btn = document.getElementById('seedBtn');
+  btn.disabled = true;
+  btn.textContent = '⏳ Yuklanmoqda...';
+
+  try {
+    const user = auth.currentUser;
+    if (!user) throw new Error('Login kerak');
+
+    const { setDoc, doc } = await import('./firebase-config.js');
+
+    // Kategoriyalar
+    const cats = [
+      { id:'quril', name:'Qurilish materiallari', icon:'🧱', order:1 },
+      { id:'asbob', name:'Asboblar', icon:'🔨', order:2 },
+      { id:'elektr', name:'Elektr', icon:'⚡', order:3 },
+      { id:'sant', name:'Santexnika', icon:'🚿', order:4 },
+      { id:'isit', name:'Isitish', icon:'🔥', order:5 },
+      { id:'boyoq', name:"Bo'yoq", icon:'🎨', order:6 },
+      { id:'tom', name:'Tom', icon:'🏠', order:7 },
+      { id:'eshik', name:'Eshik/Deraza', icon:'🚪', order:8 },
+      { id:'metal', name:'Metall', icon:'⚙️', order:9 },
+      { id:'yogoch', name:"Yog'och", icon:'🪵', order:10 },
+    ];
+
+    for (const c of cats) {
+      await setDoc(doc(db, 'categories', c.id), {
+        name: c.name, icon: c.icon, order: c.order,
+      });
+    }
+
+    // Mahsulotlar
+    const prods = [
+      { cat:'quril', name:'Sement M400 (50 kg)', emoji:'🧱', price:45000, old:52000, unit:'qop', stock:5200, rating:4.8, reviews:342, fast:true },
+      { cat:'quril', name:'Gazoblok 25 sm', emoji:'🧱', price:18000, old:22000, unit:'dona', stock:12000, rating:4.9, reviews:512, fast:true },
+      { cat:'quril', name:"Pishgan g'isht std", emoji:'🧱', price:700, old:850, unit:'dona', stock:50000, rating:4.7, reviews:280 },
+      { cat:'quril', name:'Beton M300 (m³)', emoji:'⬛', price:390000, old:430000, unit:'m³', stock:180, rating:4.8, reviews:58 },
+      { cat:'quril', name:'Armatura 12 mm A500C', emoji:'⚙️', price:8800000, old:9200000, unit:'tonna', stock:45, rating:4.8, reviews:52 },
+      { cat:'asbob', name:'Perforator Bosch GBH 2-26', emoji:'🔨', price:1850000, old:2200000, unit:'dona', stock:24, rating:4.9, reviews:214, fast:true },
+      { cat:'asbob', name:'Drel akkumulyatorli 18V', emoji:'🔧', price:950000, old:1200000, unit:'dona', stock:36, rating:4.7, reviews:168 },
+      { cat:'asbob', name:"Bolg'a 500 g", emoji:'🔨', price:45000, old:55000, unit:'dona', stock:120, rating:4.6, reviews:88 },
+      { cat:'elektr', name:'Kabel VVG 3×2.5', emoji:'⚡', price:12000, old:14000, unit:'m', stock:5000, rating:4.8, reviews:184, fast:true },
+      { cat:'elektr', name:'LED chiroq 12W', emoji:'💡', price:25000, old:32000, unit:'dona', stock:800, rating:4.7, reviews:220 },
+      { cat:'elektr', name:'Avtomat 16A', emoji:'🔌', price:45000, old:55000, unit:'dona', stock:300, rating:4.8, reviews:72 },
+      { cat:'sant', name:'Unitaz komplekt', emoji:'🚽', price:1200000, old:1500000, unit:'dona', stock:28, rating:4.6, reviews:86 },
+      { cat:'sant', name:'Smesitel vanna', emoji:'🚿', price:280000, old:380000, unit:'dona', stock:60, rating:4.7, reviews:118 },
+      { cat:'sant', name:'Vanna 170×70', emoji:'🛁', price:2200000, old:2800000, unit:'dona', stock:14, rating:4.5, reviews:42 },
+      { cat:'isit', name:'Qozon gaz 24kW', emoji:'🔥', price:4500000, old:5200000, unit:'dona', stock:18, rating:4.8, reviews:64 },
+      { cat:'isit', name:'Radiator 500×100', emoji:'🔥', price:650000, old:780000, unit:'dona', stock:80, rating:4.6, reviews:142 },
+      { cat:'boyoq', name:"Ichki bo'yoq 15L", emoji:'🎨', price:380000, old:450000, unit:'dona', stock:120, rating:4.8, reviews:164 },
+      { cat:'boyoq', name:'Shpaklyovka 25kg', emoji:'🎨', price:85000, old:100000, unit:'qop', stock:400, rating:4.6, reviews:112 },
+      { cat:'tom', name:"Shifer 8 to'lqin", emoji:'🏠', price:80000, old:95000, unit:'list', stock:1200, rating:4.7, reviews:224 },
+      { cat:'tom', name:'Metallocherepitsa (m²)', emoji:'🏠', price:90000, old:110000, unit:'m²', stock:2000, rating:4.8, reviews:168 },
+      { cat:'eshik', name:'Ichki eshik std', emoji:'🚪', price:950000, old:1200000, unit:'dona', stock:60, rating:4.7, reviews:112 },
+      { cat:'eshik', name:'Deraza 1.5×1.5', emoji:'🪟', price:1650000, old:1900000, unit:'dona', stock:45, rating:4.7, reviews:142 },
+      { cat:'metal', name:'Profil truba 40×40', emoji:'⚙️', price:185000, old:220000, unit:'dona', stock:200, rating:4.7, reviews:78 },
+      { cat:'metal', name:'Elektrod 3mm', emoji:'⚙️', price:65000, old:78000, unit:'paket', stock:400, rating:4.7, reviews:118 },
+      { cat:'yogoch', name:'Reka 5×5 (6m)', emoji:'🪵', price:40000, old:48000, unit:'dona', stock:800, rating:4.6, reviews:142 },
+      { cat:'yogoch', name:"Yog'och 3×10 (6m)", emoji:'🪵', price:100000, old:120000, unit:'dona', stock:400, rating:4.7, reviews:86 },
+    ];
+
+    for (const p of prods) {
+      await addDoc(collection(db, 'products'), {
+        categoryId: p.cat,
+        name: p.name,
+        description: p.name + ' — sifatli qurilish materiali. Tez yetkazib berish.',
+        emoji: p.emoji,
+        images: [],
+        priceRetail: p.price,
+        priceOld: p.old || 0,
+        priceWholesale: Math.round(p.price * 0.92),
+        minWholesaleQty: 10,
+        unit: p.unit,
+        stock: p.stock,
+        rating: p.rating,
+        reviewCount: p.reviews,
+        isActive: true,
+        isFast: !!p.fast,
+        isNasiya: false,
+        isLocal: false,
+        sellerId: user.uid,
+        sellerName: 'RAYIS',
+        createdAt: serverTimestamp(),
+      });
+    }
+
+    toast('✅ Seed tayyor! Sahifa yangilanadi', 'success');
+    setTimeout(() => location.reload(), 1200);
+
+  } catch (e) {
+    console.error(e);
+    toast('Xato: ' + e.message, 'error');
+    btn.disabled = false;
+    btn.textContent = '🌱 Seed qilish';
+  }
+}
+
+// ═══ SAVATGA QO'SHISH ═══
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-add]');
+  if (!btn) return;
+  e.stopPropagation();
+  cart.add(btn.dataset.add, 1);
+  btn.classList.add('in-cart');
+  btn.textContent = `✓ ${cart.get()[btn.dataset.add] || 1}`;
+});
+
+// ═══ SEARCH ═══
+let searchTimer;
+document.getElementById('searchInput').addEventListener('input', (e) => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    state.query = e.target.value.trim();
+    render();
+  }, 250);
+});
+
+// ═══ SCROLL ═══
+document.getElementById('toSectionsBtn').addEventListener('click', () => {
+  document.getElementById('sectionsAnchor').scrollIntoView({ behavior: 'smooth' });
+});
+
+// ═══ INIT ═══
+loadCategories();
+loadProducts();
+
+// Service Worker
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>

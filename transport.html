@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#22C55E">
+<title>Transport — RAYIS</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%2322C55E'/><path d='M50 22 L68 38 L32 38 Z' fill='%230B1119'/><text x='50' y='75' font-size='52' font-weight='900' fill='%230B1119' text-anchor='middle' font-family='Arial'>R</text></svg>">
+<style>
+:root{
+  --pr:#22C55E;--prD:#15803D;--prL:#DCFCE7;--oz:#005BFF;--or:#F59E0B;
+  --bg:#F5F7FA;--sf:#FFFFFF;--sf2:#F1F5F9;--bd:#E2E8F0;
+  --tx:#0F172A;--tx2:#475569;--tx3:#94A3B8;
+  --safe-b:env(safe-area-inset-bottom,0px);--safe-t:env(safe-area-inset-top,0px);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);font-size:14px;line-height:1.5;min-height:100vh;padding-bottom:calc(80px + var(--safe-b));-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+a{color:inherit;text-decoration:none}
+.app{max-width:640px;margin:0 auto}
+
+/* HEADER */
+.hdr{position:sticky;top:0;z-index:50;background:var(--sf);border-bottom:1px solid var(--bd);padding:calc(8px + var(--safe-t)) 12px 10px}
+.hdr-row{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.hdr-btn{width:42px;height:42px;border-radius:12px;background:var(--sf2);display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--tx);border:1px solid var(--bd);flex-shrink:0}
+.hdr-title{flex:1;font-size:18px;font-weight:900;padding-left:6px}
+.search{display:flex;align-items:center;gap:8px;background:var(--sf2);border:1.5px solid var(--bd);border-radius:12px;padding:10px 14px}
+.search input{flex:1;background:none;border:none;outline:none;font-size:15px}
+
+/* CHIPS */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{padding:8px 16px;border-radius:100px;background:var(--sf);border:1.5px solid var(--bd);font-size:13px;font-weight:700;white-space:nowrap;transition:.15s}
+.chip.on{background:var(--pr);color:#fff;border-color:var(--pr)}
+
+/* LIST */
+.list{padding:0 12px;display:flex;flex-direction:column;gap:10px}
+.item{background:var(--sf);border:1px solid var(--bd);border-radius:16px;padding:14px;display:flex;gap:12px;align-items:flex-start}
+.item-img{width:64px;height:64px;border-radius:12px;background:var(--sf2);display:flex;align-items:center;justify-content:center;font-size:32px;flex-shrink:0}
+.item-body{flex:1;min-width:0}
+.item-title{font-size:14px;font-weight:800;margin-bottom:4px}
+.item-meta{font-size:12px;color:var(--tx2);margin-bottom:6px;display:flex;gap:8px;flex-wrap:wrap}
+.item-price{font-size:15px;font-weight:900;color:var(--prD);margin-bottom:8px}
+.item-price small{font-size:11px;color:var(--tx3);font-weight:500}
+.item-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn-act{padding:9px;border-radius:10px;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.btn-call{background:var(--pr);color:#fff}
+.btn-tg{background:#229ED9;color:#fff}
+
+/* NAV */
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:60;background:var(--sf);border-top:1px solid var(--bd);display:flex;padding:6px 0 calc(6px + var(--safe-b));max-width:640px;margin:0 auto}
+.nv{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;color:var(--tx3);font-size:10px;font-weight:700;min-height:54px}
+.nv-ic{font-size:22px;line-height:1}
+.nv.on{color:var(--pr)}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="hdr">
+    <div class="hdr-row">
+      <button class="hdr-btn" onclick="history.back()">←</button>
+      <div class="hdr-title">🚛 Transport</div>
+    </div>
+    <div class="search">
+      <span>🔍</span>
+      <input type="search" id="searchInput" placeholder="Mashina yoki haydovchi..." oninput="filterItems()">
+    </div>
+  </header>
+
+  <div class="chips">
+    <button class="chip on" onclick="setCat('all')">Barchasi</button>
+    <button class="chip" onclick="setCat('yuk')">Yuk tashish</button>
+    <button class="chip" onclick="setCat('maxsus')">Maxsus texnika</button>
+    <button class="chip" onclick="setCat('qishloq')">Qishloq texnikasi</button>
+  </div>
+
+  <div class="list" id="list"></div>
+
+  <div style="height:20px"></div>
+</div>
+
+<nav class="nav">
+  <a class="nv" href="index.html"><span class="nv-ic">🏠</span>Asosiy</a>
+  <a class="nv" href="catalog.html"><span class="nv-ic">🗂</span>Katalog</a>
+  <a class="nv on" href="bozor.html"><span class="nv-ic">🏪</span>Bozor</a>
+  <a class="nv" href="cart.html"><span class="nv-ic">🛒</span>Savat</a>
+  <a class="nv" href="profile.html"><span class="nv-ic">👤</span>Profil</a>
+</nav>
+
+<script>
+// Demo ma'lumotlar
+const ITEMS = [
+  { id: 1, cat: 'yuk', title: 'Isuzu yuk mashinasi', emoji: '🚛', price: 600000, unit: 'reys', owner: 'Sherzod aka', phone: '+998901234570', tg: 'sherzod_isuzu', desc: '5 tonna. Uzoq masofaga.' },
+  { id: 2, cat: 'yuk', title: 'Gazel Next', emoji: '🚚', price: 350000, unit: 'reys', owner: 'Ravshan aka', phone: '+998901234569', tg: 'ravshan_gazel', desc: '3 tonna. Katta yuklar uchun.' },
+  { id: 3, cat: 'yuk', title: 'Labo yuk mashinasi', emoji: '🚚', price: 200000, unit: 'reys', owner: 'Anvar aka', phone: '+998901234568', tg: 'anvar_labo', desc: '1.5 tonna. Shahar ichida.' },
+  { id: 4, cat: 'maxsus', title: 'Manipulyator 5 tonna', emoji: '🏗', price: 1500000, unit: 'kun', owner: 'Qurilish Servis', phone: '+998901234573', tg: 'manipulyator', desc: 'Yuk ko\'tarish va tashish.' },
+  { id: 5, cat: 'maxsus', title: 'Ekskavator JCB', emoji: '🏗', price: 400000, unit: 'soat', owner: 'Qurilish Servis', phone: '+998901234575', tg: 'ekskavator', desc: 'Qazish ishlari.' },
+  { id: 6, cat: 'qishloq', title: 'MTZ Belarus traktor', emoji: '🚜', price: 600000, unit: 'kun', owner: 'Akmal aka', phone: '+998901234579', tg: 'mtz_traktor', desc: 'Dala ishlari uchun.' }
+];
+
+let currentCat = 'all';
+let searchQuery = '';
+
+const fmt = (n) => Math.round(n).toLocaleString('ru-RU').replace(/,/g, ' ') + " so'm";
+
+function renderItems() {
+  const list = document.getElementById('list');
+  
+  let filtered = ITEMS.filter(m => {
+    if (currentCat !== 'all' && m.cat !== currentCat) return false;
+    if (searchQuery) {
+      const q = searchQuery.toLowerCase();
+      if (!m.title.toLowerCase().includes(q) && !m.owner.toLowerCase().includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (!filtered.length) {
+    list.innerHTML = '<div style="text-align:center;padding:40px;color:#94A3B8">Topilmadi</div>';
+    return;
+  }
+
+  list.innerHTML = filtered.map(m => `
+    <div class="item">
+      <div class="item-img">${m.emoji}</div>
+      <div class="item-body">
+        <div class="item-title">${m.title}</div>
+        <div class="item-meta">
+          <span>👤 ${m.owner}</span>
+        </div>
+        <div style="font-size:12px;color:var(--tx3);margin-bottom:6px">${m.desc}</div>
+        <div class="item-price">${fmt(m.price)} <small>/ ${m.unit}</small></div>
+        <div class="item-actions">
+          <a href="tel:${m.phone}" class="btn-act btn-call">📞 Qo'ng'iroq</a>
+          <a href="https://t.me/${m.tg}" target="_blank" class="btn-act btn-tg">✈️ Telegram</a>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function setCat(cat) {
+  currentCat = cat;
+  document.querySelectorAll('.chip').forEach(el => el.classList.remove('on'));
+  event.target.classList.add('on');
+  renderItems();
+}
+
+function filterItems() {
+  searchQuery = document.getElementById('searchInput').value.trim();
+  renderItems();
+}
+
+// Boshlang'ich render
+renderItems();
+</script>
+</body>
+</html>
