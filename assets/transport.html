@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B1119">
+<title>Transport — RAYIS</title>
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="assets/css/theme.css">
+</head>
+<body class="has-nav">
+<div class="app">
+
+  <header class="header">
+    <div class="row">
+      <a href="index.html" class="row" style="color:var(--sf);text-decoration:none;gap:8px">
+        <img src="assets/img/logo.svg" alt="RAYIS" width="32" height="32">
+        <span style="font-weight:900;font-size:1.15rem" data-i18n="app.name"></span>
+      </a>
+      <div class="row">
+        <button class="btn btn-ghost" id="langBtn" type="button" style="min-width:44px;padding:0 12px;color:var(--sf);border-color:var(--tx2)">🌐 <span id="curLang">UZ</span></button>
+      </div>
+    </div>
+    <div class="search">
+      <span aria-hidden="true">🔍</span>
+      <input type="search" id="searchInput" data-i18n-placeholder="transport.search" autocomplete="off">
+    </div>
+  </header>
+
+  <div class="sec-h pad" style="padding-bottom:8px">
+    <h3 data-i18n="transport.title"></h3>
+    <span class="faint" id="countLabel"></span>
+  </div>
+
+  <div class="chips" id="catChips" style="padding:4px 12px"></div>
+
+  <div class="pad" id="list" style="display:flex;flex-direction:column;gap:10px;margin-top:8px"></div>
+
+  <div class="pad" id="emptyBox" style="display:none">
+    <div class="card" style="text-align:center"><p class="muted" data-i18n="common.empty"></p></div>
+  </div>
+
+</div>
+
+<nav class="bottom-nav"><div class="bottom-nav-in">
+  <a class="nav-item" href="index.html"><span>🏠</span><span data-i18n="nav.home"></span></a>
+  <a class="nav-item" href="katalog.html"><span>🗂</span><span data-i18n="nav.catalog"></span></a>
+  <a class="nav-item active" href="bozor.html" aria-current="page"><span>🏪</span><span data-i18n="nav.market"></span></a>
+  <a class="nav-item" href="savat.html"><span>🛒</span><span data-i18n="nav.cart"></span></a>
+  <a class="nav-item" href="profil.html"><span>👤</span><span data-i18n="nav.profile"></span></a>
+</div></nav>
+
+<script type="module">
+import { t, getLang, applyI18n } from "./assets/js/i18n.js";
+import { db } from "./assets/js/firebase.js";
+import { collection, query, where, getDocs, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { applyFont, openLangModal, registerSW, toast } from "./assets/js/ui.js";
+import { formatMoney, formatPhone } from "./assets/js/format.js";
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+applyFont(); registerSW(); applyI18n();
+$("curLang").textContent = getLang().toUpperCase();
+$("langBtn").addEventListener("click", openLangModal);
+
+let areaId = "qumqorgon";
+let listings = [];
+let activeCat = "";
+let q = "";
+
+document.addEventListener("langchange", () => {
+  $("curLang").textContent = getLang().toUpperCase();
+  renderChips();
+  render();
+});
+
+async function loadArea() {
+  try {
+    const snap = await getDoc(doc(db, "settings", "public"));
+    if (snap.exists()) {
+      const areas = (snap.data().serviceAreas || []).filter(a => a.active);
+      if (areas.length) areaId = areas[0].id;
+    }
+  } catch (e) {}
+}
+
+async function loadListings() {
+  try {
+    const snap = await getDocs(query(
+      collection(db, "listings"),
+      where("type", "==", "transport"),
+      where("status", "==", "active"),
+      where("areaId", "==", areaId)
+    ));
+    listings = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+      .filter(l => l.params && l.params.kind === "xizmat");
+    renderChips();
+    render();
+  } catch (e) {
+    toast(t("common.error"), "err");
+    $("emptyBox").style.display = "block";
+  }
+}
+
+function renderChips() {
+  const cats = [...new Set(listings.map(l => l.params && l.params.category).filter(Boolean))];
+  const chips = [`<button class="chip${!activeCat ? " active" : ""}" data-cat="">${esc(t("common.all"))}</button>`];
+  cats.forEach(c => {
+    chips.push(`<button class="chip${activeCat === c ? " active" : ""}" data-cat="${esc(c)}">${esc(c)}</button>`);
+  });
+  $("catChips").innerHTML = chips.join("");
+}
+
+$("catChips").addEventListener("click", e => {
+  const b = e.target.closest("[data-cat]");
+  if (!b) return;
+  activeCat = b.dataset.cat;
+  renderChips();
+  render();
+});
+
+$("searchInput").addEventListener("input", e => { q = e.target.value.trim().toLowerCase(); render(); });
+
+function render() {
+  let list = listings.slice();
+  if (activeCat) list = list.filter(l => l.params && l.params.category === activeCat);
+  if (q) list = list.filter(l => String(l.title || "").toLowerCase().includes(q));
+
+  $("countLabel").textContent = t("common.count", { n: list.length });
+
+  if (!list.length) { $("list").innerHTML = ""; $("emptyBox").style.display = "block"; return; }
+  $("emptyBox").style.display = "none";
+
+  $("list").innerHTML = list.map(l => {
+    const p = l.params || {};
+    const phone = formatPhone(l.contactPhone);
+    const tel = String(l.contactPhone || "").replace(/[^\d+]/g, "");
+    const tgRaw = String(l.contactTelegram || "").replace(/^@/, "");
+    const tg = (tgRaw && !tgRaw.startsWith("demo_"))
+      ? `<a class="btn btn-ghost" href="https://t.me/${encodeURIComponent(tgRaw)}" target="_blank" rel="noopener">✈️ Telegram</a>` : "";
+    return `<div class="card">
+      <div style="font-weight:800;font-size:1.05rem">${esc(l.title || "")}</div>
+      <div class="muted" style="font-size:.9rem;margin-top:4px">${esc(l.description || "")}</div>
+      <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap">
+        ${p.category ? `<span class="badge badge-ok">${esc(p.category)}</span>` : ""}
+        ${p.capacity ? `<span class="badge badge-ok">${esc(t("transport.capacity"))}: ${esc(p.capacity)}</span>` : ""}
+        ${p.experience ? `<span class="badge badge-ok">${esc(t("transport.experience"))}: ${esc(p.experience)}</span>` : ""}
+      </div>
+      <div class="row" style="justify-content:space-between;margin-top:10px;gap:8px;flex-wrap:wrap">
+        <div style="font-weight:800;color:var(--prD)">
+          ${l.price ? esc(formatMoney(l.price)) : "—"}
+          ${l.priceUnit ? `<span class="faint" style="font-weight:400;font-size:.85rem"> / ${esc(l.priceUnit)}</span>` : ""}
+        </div>
+        <div class="row" style="gap:6px">
+          ${l.contactPhone ? `<a class="btn btn-primary" href="tel:${esc(tel)}" style="text-decoration:none">📞 ${esc(phone)}</a>` : ""}
+          ${tg}
+        </div>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+(async () => {
+  await loadArea();
+  await loadListings();
+})();
+</script>
+</body>
+</html>

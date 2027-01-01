@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B1119">
+<title>Bozor — RAYIS</title>
+<link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="assets/css/theme.css">
+<style>
+/* Faqat shu sahifaga xos joylashuv; ranglar theme.css tokenlaridan */
+.brand{display:flex;align-items:center;gap:8px;color:var(--sf);text-decoration:none}
+.brand img{width:42px;height:42px}
+.brand b{display:block;font-size:20px;font-weight:900;letter-spacing:.5px;line-height:1}
+.brand small{display:block;font-size:.8rem;color:var(--tx3);letter-spacing:1.5px;font-weight:700}
+.hbtn{min-width:44px;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--tx2);background:transparent;color:var(--sf);font:inherit;font-weight:800;cursor:pointer}
+.banner{margin:12px;padding:20px 18px;border-radius:16px;color:var(--ink);background:linear-gradient(135deg,var(--pr),var(--cyan))}
+.banner h2{margin:0 0 6px}
+.banner p{margin:0 0 14px}
+.sec-h{display:flex;align-items:center;justify-content:space-between;padding:20px 12px 12px}
+.sec-h h3{margin:0;display:flex;align-items:center;gap:6px}
+.sec-h h3::before{content:"";width:3px;height:18px;background:var(--pr);border-radius:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px}
+.tile{display:flex;flex-direction:column;gap:6px;min-height:130px;color:var(--tx);text-decoration:none}
+.tile.wide{grid-column:span 2;flex-direction:row;align-items:center;min-height:100px}
+.tile .ic,.row-item .ic{width:48px;height:48px;border-radius:12px;background:var(--sf2);display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.tile b{font-weight:900}
+.tile span.s{color:var(--tx2);font-size:.9rem}
+.list{padding:0 12px;display:flex;flex-direction:column;gap:8px}
+.row-item{display:flex;align-items:center;gap:12px;color:var(--tx);text-decoration:none}
+.row-item .body{flex:1;min-width:0}
+.row-item .body b{display:block;font-weight:800}
+.row-item .body span{color:var(--tx2);font-size:.9rem}
+.row-item .arr{color:var(--pr);font-size:20px;font-weight:900}
+.empty{text-align:center;padding:40px 20px;color:var(--tx2);font-weight:800}
+.nav-item{background:none;border:0;font:inherit;font-size:.8rem;font-weight:700;cursor:pointer;text-decoration:none}
+.nav-item .e{font-size:22px;line-height:1}
+</style>
+</head>
+<body class="has-nav">
+<div class="app">
+
+  <header class="header">
+    <div class="row">
+      <a href="index.html" class="brand">
+        <img src="assets/img/logo.svg" alt="RAYIS" width="42" height="42">
+        <span><b data-i18n="app.name"></b><small data-i18n="app.sub"></small></span>
+      </a>
+      <div class="row">
+        <button class="hbtn" id="langBtn" type="button">🌐 <span id="curLang">UZ</span></button>
+        <a class="hbtn row" href="profil.html" data-i18n-aria="nav.profile" style="justify-content:center;text-decoration:none">👤</a>
+      </div>
+    </div>
+    <div class="search">
+      <span aria-hidden="true">🔍</span>
+      <input type="search" id="searchInput" data-i18n-placeholder="bozor.search" autocomplete="off">
+    </div>
+  </header>
+
+  <section class="banner">
+    <h2 data-i18n="bozor.banner.title"></h2>
+    <p data-i18n="bozor.banner.text"></p>
+    <button class="btn" id="toSections" type="button" data-i18n="bozor.banner.btn"></button>
+  </section>
+
+  <div class="sec-h" id="sectionsAnchor"><h3 data-i18n="bozor.main"></h3><span class="faint" id="mainCount"></span></div>
+  <div class="grid2" id="mainGrid"></div>
+
+  <div class="sec-h"><h3 data-i18n="bozor.universal"></h3><span class="faint" id="uniCount"></span></div>
+  <div class="grid2" id="uniGrid"></div>
+
+  <div class="sec-h"><h3 data-i18n="bozor.all"></h3><span class="faint" id="catCount"></span></div>
+  <div class="list" id="catList"></div>
+
+</div>
+
+<nav class="bottom-nav"><div class="bottom-nav-in">
+  <a class="nav-item" href="index.html"><span class="e">🏠</span><span data-i18n="nav.home"></span></a>
+  <a class="nav-item" href="katalog.html"><span class="e">🗂</span><span data-i18n="nav.catalog"></span></a>
+  <a class="nav-item active" href="bozor.html" aria-current="page"><span class="e">🏪</span><span data-i18n="nav.market"></span></a>
+  <a class="nav-item" href="savat.html"><span class="e">🛒</span><span data-i18n="nav.cart"></span></a>
+  <a class="nav-item" href="profil.html"><span class="e">👤</span><span data-i18n="nav.profile"></span></a>
+</div></nav>
+
+<script type="module">
+import { t, getLang, applyI18n } from "./assets/js/i18n.js";
+import { applyFont, openLangModal, registerSW } from "./assets/js/ui.js";
+
+// id -> [belgi, havola, guruh]. Matnlar i18n da: sec.<id>.t / sec.<id>.s
+// T15 gacha "calc" (qurilish.html) o'chirilgan — Master tasdig'i (Tahlilchi 1-band).
+const SECTIONS = [
+  ["qurilish","🧱","katalog.html","main"], ["ustalar","👷","ustalar.html","main"],
+  ["transport","🚛","transport.html","main"], ["universal","🌐","universal.html","main"],
+  ["uy","🏠","universal.html#uy","uni"], ["tijorat","🏪","universal.html#tijorat","uni"], ["yer","🌾","universal.html#yer","uni"],
+  ["uskuna","🔧","universal.html#uskuna","uni"], ["tadbir","🎉","universal.html#tadbir","uni"], ["avto","🚗","universal.html#transport","uni"],
+  ["xizmat","🛠","universal.html#xizmat","uni"], ["reklama","📢","universal.html#reklama","uni"],
+  ["qurilish","🧱","katalog.html?cat=quril","cat"], ["asbob","🔨","katalog.html?cat=asbob","cat"], ["elektr","⚡","katalog.html?cat=elektr","cat"],
+  ["sant","🚿","katalog.html?cat=sant","cat"], ["isit","🔥","katalog.html?cat=isit","cat"], ["boyoq","🎨","katalog.html?cat=boyoq","cat"],
+  ["tom","🏠","katalog.html?cat=tom","cat"], ["eshik","🚪","katalog.html?cat=eshik","cat"]
+];
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let q = "";
+
+function match(id) { return !q || (t(`sec.${id}.t`) + " " + t(`sec.${id}.s`)).toLowerCase().includes(q); }
+
+function tile([id, ic, url], wide) {
+  return `<a class="card tile${wide ? " wide" : ""}" href="${url}"><div class="ic">${ic}</div><div><b>${esc(t(`sec.${id}.t`))}</b><br><span class="s">${esc(t(`sec.${id}.s`))}</span></div></a>`;
+}
+function rowItem([id, ic, url]) {
+  return `<a class="card row-item" href="${url}"><div class="ic">${ic}</div><div class="body"><b>${esc(t(`sec.${id}.t`))}</b><span>${esc(t(`sec.${id}.s`))}</span></div><div class="arr">›</div></a>`;
+}
+function render() {
+  $("curLang").textContent = getLang().toUpperCase();
+  const main = SECTIONS.filter(s => s[3] === "main" && match(s[0]));
+  const uni  = SECTIONS.filter(s => s[3] === "uni"  && match(s[0]));
+  const cat  = SECTIONS.filter(s => s[3] === "cat"  && match(s[0]));
+  $("mainGrid").innerHTML = main.map((s, i) => tile(s, s[0] === "universal")).join("");
+  $("uniGrid").innerHTML  = uni.map(s => tile(s, false)).join("");
+  $("catList").innerHTML  = cat.length ? cat.map(rowItem).join("") : `<div class="empty">🔍<br>${esc(t("catalog.notFound"))}</div>`;
+  $("mainCount").textContent = t("common.count", { n: main.length });
+  $("uniCount").textContent  = t("common.count", { n: uni.length });
+  $("catCount").textContent  = t("common.count", { n: cat.length });
+}
+
+applyFont();
+registerSW();
+applyI18n();
+render();
+$("searchInput").addEventListener("input", e => { q = e.target.value.trim().toLowerCase(); render(); });
+$("langBtn").addEventListener("click", openLangModal);
+$("toSections").addEventListener("click", () => $("sectionsAnchor").scrollIntoView({ behavior: "smooth" }));
+document.addEventListener("langchange", render);
+</script>
+</body>
+</html>
